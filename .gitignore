@@ -1,0 +1,42 @@
+# ── Secrets — never commit ─────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+!.env.local.example
+*.pem
+*.key
+ADMIN-LOGIN*.txt
+
+# ── Python ────────────────────────────────────────────────────────────────
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
+*.sqlite3
+backend/uploads/
+backend/storage/
+backend/test_storage/
+
+# ── Node / Next.js ────────────────────────────────────────────────────────
+node_modules/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+
+# ── Flutter (mobile/) ─────────────────────────────────────────────────────
+mobile/build/
+mobile/.dart_tool/
+mobile/.flutter-plugins*
+
+# ── Vercel / OS / editors ─────────────────────────────────────────────────
+.vercel
+__MACOSX/
+.DS_Store
+*.swp
+*.bak
+.idea/
+.vscode/

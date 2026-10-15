@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --sidebar-width: 260px;
+  --color-primary: #0B2545;
+  --color-primary-light: #13395E;
+  --color-accent: #F2A93B;
+  --color-accent-hover: #D98F1F;
+  --color-bg: #E3E7EE;
+  --color-surface: #FFFFFF;
+  --color-border: #D1D7E0;
+  --color-text: #0B1220;
+  --color-text-muted: #667085;
+  --color-success: #12B76A;
+  --color-warning: #F79009;
+  --color-danger: #D92D20;
+  --color-info: #2E90FA;
+  --font-size-base: 16px;
+}
+
+body {
+  @apply font-sans bg-[var(--color-bg)] text-[var(--color-text)];
+  font-size: var(--font-size-base);
+}
+
+/* ── Card treatment ───────────────────────────────────────────────────────
+   Nearly every card in the app is built from this exact utility
+   combination (bg-white + border + border-gray-200, radius varies). Rather
+   than adding shadow/hover/transition classes to 35+ call sites, this
+   selects that same combination directly — a genuine border, a resting
+   shadow so cards read as raised surfaces against the darker page
+   background, and a deliberate hover lift (shadow deepens, border
+   darkens) instead of the flat, borderless "AI card" look. */
+/* Sets top/right/bottom only (never border-left-color) so this doesn't
+   clobber StatsCard's border-l-{accent} utility, which relies on
+   border-left-color from a lower-specificity single-class selector that
+   would otherwise lose to this compound one. */
+.bg-white.border.border-gray-200,
+.bg-white.border-gray-200.border {
+  border-top-color: var(--color-border);
+  border-right-color: var(--color-border);
+  border-bottom-color: var(--color-border);
+  box-shadow: 0 1px 3px 0 rgb(15 23 42 / 0.12), 0 4px 8px -2px rgb(15 23 42 / 0.10);
+  transition: box-shadow 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+.bg-white.border.border-gray-200:hover,
+.bg-white.border-gray-200.border:hover {
+  border-top-color: #A5AFC0;
+  border-right-color: #A5AFC0;
+  border-bottom-color: #A5AFC0;
+  box-shadow: 0 12px 24px -6px rgb(15 23 42 / 0.20), 0 6px 12px -4px rgb(15 23 42 / 0.14);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-white.border.border-gray-200,
+  .bg-white.border-gray-200.border {
+    transition: none;
+  }
+}
+
+/* Sidebar active accent border */
+.nav-active {
+  border-left: 3px solid var(--color-accent);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { @apply bg-gray-100; }
+::-webkit-scrollbar-thumb { @apply bg-gray-300 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-gray-400; }
+
+/* Scrollable-but-invisible scrollbar (sidebar nav etc.) */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Table utility */
+.hdmc-table thead th {
+  @apply px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider bg-gray-50 border-b border-gray-200;
+}
+.hdmc-table tbody td {
+  @apply px-4 py-3 text-sm text-gray-700 border-b border-gray-100;
+}
+.hdmc-table tbody tr:hover {
+  @apply bg-gray-50;
+}
+
+/* Print styles for builty / payment documents */
+@media print {
+  body {
+    background: white;
+    font-size: 12pt;
+  }
+  .no-print,
+  aside,
+  header.no-print,
+  nav,
+  .sidebar,
+  button:not(.print-show) {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-document {
+    padding: 1cm;
+  }
+  .print-document .print-logo {
+    max-height: 56px;
+    margin-bottom: 0.5cm;
+    background: #0B2545 !important;
+    border: 1px solid #F2A93B;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .print-document h1 {
+    color: var(--color-primary);
+    font-size: 18pt;
+    margin: 0 0 0.25cm;
+  }
+  .print-document .print-meta {
+    color: #667085;
+    font-size: 10pt;
+    margin-bottom: 0.75cm;
+  }
+  table.print-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  table.print-table th,
+  table.print-table td {
+    border: 1px solid #E2E5EA;
+    padding: 6px 8px;
+    text-align: left;
+  }
+}
+
+/* ── Illustrations ─────────────────────────────────────────────────────── */
+@keyframes hdmc-drive {
+  from { transform: translateX(-140px); }
+  to { transform: translateX(1240px); }
+}
+.hdmc-drive { animation: hdmc-drive 26s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hdmc-drive { animation: none; transform: translateX(520px); }
+}
+/* faint survey-grid texture behind every page */
+.hdmc-shell-bg {
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(rgba(11, 37, 69, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 37, 69, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+@media print { .hdmc-shell-bg { background: #fff; } }
+
+/* ── Urdu (اردو) ───────────────────────────────────────────────────────── */
+.font-urdu { font-family: var(--font-urdu), serif; }
+html.lang-ur body { font-family: var(--font-inter), var(--font-urdu), sans-serif; line-height: 1.9; }
+/* each line reads right-to-left when it is Urdu, left-to-right when English */
+html.lang-ur :is(p, span, label, h1, h2, h3, h4, li, td, th, button, a, option, div) { unicode-bidi: plaintext; }
+html.lang-ur .truncate { padding-block: 0.15em; }
+/* monospace fonts break joined Urdu letters — use the normal fonts in Urdu mode */
+html.lang-ur .font-mono { font-family: var(--font-inter), var(--font-urdu), sans-serif; }

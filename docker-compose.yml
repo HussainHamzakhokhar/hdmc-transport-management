@@ -1,0 +1,92 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: hdmc_db
+    environment:
+      POSTGRES_DB: hdmc
+      POSTGRES_USER: hdmc_user
+      POSTGRES_PASSWORD: hdmc_secure_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - hdmc_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hdmc_user -d hdmc"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: hdmc_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hdmc_backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://hdmc_user:hdmc_secure_password@db:5432/hdmc
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      SECRET_KEY: ${SECRET_KEY:-change-this-to-a-secure-random-key-in-production}
+      DEBUG: "false"
+    volumes:
+      - ./backend:/app
+      - hdmc_storage:/app/storage
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      sh -c "alembic upgrade head &&
+             python -m app.seed.demo_data &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hdmc_worker
+    environment:
+      DATABASE_URL: postgresql://hdmc_user:hdmc_secure_password@db:5432/hdmc
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      SECRET_KEY: ${SECRET_KEY:-change-this-to-a-secure-random-key-in-production}
+    volumes:
+      - ./backend:/app
+      - hdmc_storage:/app/storage
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: celery -A app.celery_app.celery_app worker --loglevel=info
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: hdmc_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on:
+      - backend
+
+volumes:
+  hdmc_pgdata:
+  hdmc_storage:

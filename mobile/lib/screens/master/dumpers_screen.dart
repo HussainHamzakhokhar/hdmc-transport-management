@@ -1,0 +1,24 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:hdmc_mobile/models/models.dart';
+import 'package:hdmc_mobile/services/auth_service.dart';
+import 'package:hdmc_mobile/widgets/entity_list_screen.dart';
+
+class DumpersScreen extends ConsumerWidget {
+  const DumpersScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final api = ref.read(apiServiceProvider);
+    return EntityListScreen<Dumper>(
+      title: 'Dumpers',
+      subtitle: 'Registered vehicles',
+      fetch: api.dumpers,
+      titleFor: (d) => d.vehicleNumber,
+      subtitleFor: (d) =>
+          '${d.ownerName ?? 'Owner'} · ${d.vehicleType ?? d.model ?? 'Vehicle'}',
+      statusFor: (d) => d.status,
+    );
+  }
+}

@@ -1,0 +1,25 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+HDMC (Hussain Digital Material Carriage) — construction-material transport management. FastAPI + SQLAlchemy 2 + Alembic backend (`backend/`), Next.js 14 App Router + TypeScript + Tailwind frontend (`frontend/`). The Android app is a Capacitor WebView in `~/Desktop/HDMC/mobile` that loads the live website, so website changes reach the app without a rebuild.
+
+## Owner
+Non-developer owner: explain in plain language, step by step. Never ask for secrets in chat — have them pasted into a local file. Claude cannot run prod deploys / Vercel env writes; give the owner one `! bash ...` command to run.
+
+## Live
+- Website https://hdmc-frontend.vercel.app, backend https://hdmc-backend.vercel.app (owner's Vercel). DB: Neon Postgres; files: Cloudinary. Both URLs in `backend/.env`.
+- Deploy: `bash deploy-vercel.sh` (runs `alembic upgrade head` on Neon, regenerates SECRET_KEY → logs everyone out); frontend only: `bash deploy-vercel.sh --skip-backend`.
+- Live data was wiped 2026-10-13 for manual testing (only materials, material rates, rate zones, settings and `admin@hdmc.pk` kept). Admin password: `~/Desktop/HDMC-backups/ADMIN-LOGIN.txt`. Backups of old data are in that folder. Don't re-seed demo data (`backend/app/seed/demo_data.py`).
+
+## Dev
+- Backend venv: `backend/.venv` (Python 3.12). Tests: `cd backend && .venv/bin/pytest` (conftest disables the login rate limiter, Redis and Cloudinary).
+- Frontend checks: `cd frontend && npx tsc --noEmit && npx next build`.
+- New schema change = new Alembic migration in `backend/migrations/versions/` (latest: 007).
+- Role privacy is enforced server-side: query scoping in `app/core/scoping.py`, field redaction in `app/core/redaction.py`. Contractors must not see transporter money/addas; addas/owners must not see contractor details.
+- Avoid `useSearchParams` in pages (Suspense build error) — use `hooks/useQueryParam`.
+- Record notable changes in `CHANGELOG.md`.
+- Settlement = fare − commission − fuel − royalty − material (`recalculate_trip` in `services/trip_service.py`). Trip checks: `trip_checks()` in `api/v1/trips.py`.
+- Form rules live in `backend/app/utils/validation.py` (server) and `frontend/lib/validation.ts` (browser hints) — keep them in step.
+- Urdu: every new English label needs a line in `frontend/lib/i18n/ur.ts` (missing ones just stay English). Wrap user data that must never be translated in `data-no-translate`.
+- Email (verification codes, reset links) is on only when SMTP_* is set in `backend/.env` (Gmail App Password); deploy-vercel.sh copies it to Vercel.
