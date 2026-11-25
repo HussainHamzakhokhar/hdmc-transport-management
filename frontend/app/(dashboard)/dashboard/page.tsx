@@ -19,6 +19,7 @@ import { formatCurrency } from "@/lib/utils";
 import type { DashboardData, DashboardStats, UserRole } from "@/types";
 import { ROLE_LABELS } from "@/types";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLiveRefresh } from "@/hooks/useLiveRefresh";
 
 type Tile = {
   title: string;
@@ -256,6 +257,11 @@ export default function DashboardPage() {
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
   }, [user?.role]);
+
+  // New trips / payments elsewhere → update the numbers quietly.
+  useLiveRefresh(() => {
+    if (user?.role) dashboardApi.getForRole(user.role).then(setData).catch(() => {});
+  });
 
   async function exportExcel() {
     setExporting(true);

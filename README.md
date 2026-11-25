@@ -57,7 +57,7 @@ DRAFT → ASSIGNED → BUILTY_ISSUED → LOADING → LOADED → ON_ROUTE → REA
 | Backend | Python 3.12 · FastAPI · SQLAlchemy 2 · Alembic · Pydantic |
 | Database | PostgreSQL (Neon in production) |
 | Auth | JWT access tokens (15 min) + refresh token in an httpOnly cookie |
-| Frontend | Next.js 14 (App Router) · TypeScript · Tailwind CSS · shadcn/ui · TanStack Query |
+| Frontend | Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS · shadcn/ui · TanStack Query |
 | Files | Cloudinary (receipts and documents) |
 | Hosting | Vercel (frontend and backend as separate projects) |
 | Android | Capacitor app that loads the live website (kept in a separate folder) |
@@ -74,7 +74,7 @@ backend/
   app/core/          scoping, redaction, rate limiting, errors, key-value store
   app/services/      business rules (trips and settlements, offers, billing, reports, email)
   app/models/        SQLAlchemy models
-  migrations/        Alembic migrations (latest: 007)
+  migrations/        Alembic migrations (latest: 008)
   tests/             pytest suite (SQLite and PostgreSQL)
 frontend/
   app/(auth)/        sign-in, access request (register), forgot / reset password

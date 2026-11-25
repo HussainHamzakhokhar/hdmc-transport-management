@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import { COMPANY_NAME } from "@/components/brand/BrandLogo";
 import { DumperTruck } from "@/components/brand/Illustrations";
 import { LanguageToggle } from "@/contexts/LanguageContext";
+import OwnerFace from "@/components/brand/OwnerFace";
 
 const FEATURES = [
   "Real-time trip, builty & fleet tracking",
@@ -27,6 +28,7 @@ function SplitLayout({ children }: { children: React.ReactNode }) {
           <div className="bg-[#0B2545] rounded-lg p-1">
             <img src="/logo.png" alt="HDMC" className="h-11 w-auto object-contain" />
           </div>
+          <OwnerFace className="w-10 h-10" />
           <div>
             <p className="font-bold text-lg tracking-wide leading-none">HDMC</p>
             <p className="text-brand-200 text-xs mt-1">{COMPANY_NAME}</p>
@@ -63,6 +65,7 @@ function SplitLayout({ children }: { children: React.ReactNode }) {
             <div className="bg-[#0B2545] rounded-lg p-1">
               <img src="/logo.png" alt="HDMC" className="h-11 w-auto object-contain" />
             </div>
+            <OwnerFace className="w-10 h-10 ring-gray-200" />
             <div>
               <p className="font-bold text-primary leading-none">HDMC</p>
               <p className="text-xs text-gray-500 mt-1">{COMPANY_NAME}</p>

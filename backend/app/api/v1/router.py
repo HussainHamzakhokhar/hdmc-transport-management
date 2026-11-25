@@ -7,7 +7,7 @@ from app.api.v1 import (
     measurements, payments, reports, dashboard,
     builty, royalty, fuel, commission, reaching,
     search, documents, audit_logs, settings, files, marketplace,
-    offers, bills, notifications, fuel_stations, material_loadings,
+    offers, bills, notifications, fuel_stations, material_loadings, live, assistant,
 )
 
 api_router = APIRouter()
@@ -43,3 +43,5 @@ api_router.include_router(bills.router)
 api_router.include_router(notifications.router)
 api_router.include_router(fuel_stations.router)
 api_router.include_router(material_loadings.router)
+api_router.include_router(live.router)
+api_router.include_router(assistant.router)

@@ -17,3 +17,4 @@ class TokenResponse(BaseModel):
 class TokenData(BaseModel):
     user_id: Optional[str] = None
     role: Optional[str] = None
+    issued_at: int = 0  # "iat" — lets a password change cancel older sessions

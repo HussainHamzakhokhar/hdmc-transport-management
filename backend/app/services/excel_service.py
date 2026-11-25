@@ -19,6 +19,7 @@ from sqlalchemy.orm import Session
 
 from app.models.trip import Trip, TripStatus, PaymentStatus
 from app.models.user import User
+from app.utils.excel_safety import neutralize_formulas
 
 # ── Style constants ─────────────────────────────────────────────────────────────
 
@@ -229,6 +230,7 @@ def generate_trip_report_excel(
             cell.fill = TOTAL_FILL
 
     buffer = io.BytesIO()
+    neutralize_formulas(wb)
     wb.save(buffer)
     buffer.seek(0)
     return buffer

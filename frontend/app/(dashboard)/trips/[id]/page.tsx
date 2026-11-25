@@ -17,7 +17,7 @@ import { Select } from "@/components/ui/Input";
 import StatusBadge from "@/components/trips/TripStatusBadge";
 import {
   tripsApi, documentsApi, reachingApi, contractsApi, addasApi,
-  measurementsApi, royaltyApi, fuelApi, commissionApi, materialLoadingsApi, fileUrl,
+  measurementsApi, royaltyApi, fuelApi, commissionApi, materialLoadingsApi,
 } from "@/lib/api";
 import type {
   TripAggregate, ReachingRecord, TripDocument,
@@ -26,6 +26,8 @@ import type {
 } from "@/types";
 import { formatCurrency, formatDate, formatWeight, formatTons, tripStatusLabel } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLiveRefresh } from "@/hooks/useLiveRefresh";
+import { useReceiptViewer } from "@/components/shared/ReceiptViewer";
 
 const STATUS_PROGRESSION = [
   "DRAFT", "ASSIGNED", "BUILTY_ISSUED", "LOADING", "LOADED",
@@ -184,12 +186,15 @@ export default function TripDetailPage() {
     return data;
   }, [id]);
 
-  const loadRelated = useCallback(async (data: TripAggregate) => {
+  const loadRelated = useCallback(async (data: TripAggregate, quiet = false) => {
     const tasks: Promise<void>[] = [
       reachingApi.get(data.id).then((r) => {
         setReaching(r);
-        setReceiverName(r?.receiver_name ?? "");
-        setReceiverPhone(r?.receiver_phone ?? "");
+        // A quiet (live) refresh must not wipe what someone is typing.
+        if (!quiet) {
+          setReceiverName(r?.receiver_name ?? "");
+          setReceiverPhone(r?.receiver_phone ?? "");
+        }
       }).catch(() => setReaching(null)),
       documentsApi.list(data.id).then(setDocList).catch(() => setDocList([])),
       measurementsApi.get(data.id).then(setMeasurementList).catch(() => setMeasurementList([])),
@@ -229,6 +234,13 @@ export default function TripDetailPage() {
       .then((data) => { if (data) return loadRelated(data); })
       .finally(() => setLoading(false));
   }, [id, loadTrip, loadRelated]);
+
+  // Pump / loading point / contractor ticked something → show it here.
+  useLiveRefresh(() => {
+    loadTrip()
+      .then((data) => { if (data) return loadRelated(data, true); })
+      .catch(() => {});
+  });
 
   async function refreshAll() {
     const data = await loadTrip();
@@ -454,10 +466,11 @@ export default function TripDetailPage() {
     }
   }
 
+  const { openReceipt } = useReceiptViewer();
   function receiptLink(documentId?: string | null) {
     const d = documentId ? docList.find((x) => x.id === documentId) : undefined;
     return d?.download_url ? (
-      <a href={fileUrl(d.download_url)} target="_blank" rel="noreferrer" className="text-xs text-brand-700 hover:underline">Receipt</a>
+      <button type="button" onClick={() => openReceipt(d)} className="text-xs text-brand-700 hover:underline">Receipt</button>
     ) : null;
   }
 
@@ -1083,9 +1096,9 @@ export default function TripDetailPage() {
                     <span className="text-gray-600">{doc.file_name ?? doc.original_filename ?? "Document"}</span>
                   </span>
                   {doc.download_url && (
-                    <a href={fileUrl(doc.download_url)} className="text-brand-600 hover:underline text-xs" target="_blank" rel="noreferrer">
-                      Download
-                    </a>
+                    <button type="button" onClick={() => openReceipt(doc)} className="text-brand-600 hover:underline text-xs font-medium">
+                      View
+                    </button>
                   )}
                 </li>
               ))}

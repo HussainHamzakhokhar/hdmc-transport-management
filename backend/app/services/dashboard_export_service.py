@@ -26,6 +26,7 @@ from app.services.billing_service import list_bills
 from app.services.excel_service import (
     CURRENCY_FORMAT, HEADER_FILL, HEADER_FONT, THIN_BORDER, TOTAL_FILL, TOTAL_FONT,
 )
+from app.utils.excel_safety import neutralize_formulas
 
 MAX_ROWS = 5000
 _NONE = uuid.UUID(int=0)
@@ -297,6 +298,7 @@ def build_dashboard_workbook(db: Session, user: User, dashboard: DashboardRespon
         ), money_cols={9, 12}, totals={9: sum(float(m.amount or 0) for m in loads)})
 
     buffer = io.BytesIO()
+    neutralize_formulas(wb)
     wb.save(buffer)
     buffer.seek(0)
     return buffer

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ListParams, PaginatedResponse } from "@/types";
+import { useLiveRefresh } from "@/hooks/useLiveRefresh";
 
 const DEFAULT_PAGE_SIZE = 20;
 
@@ -28,21 +29,36 @@ export function usePaginatedList<T>(
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const stableExtraParams = useMemo(() => extraParams, [extraParamsKey]);
 
-  const reload = useCallback(() => {
-    setLoading(true);
-    setError(null);
-    fetcher({ page, page_size: pageSize, search: search || undefined, ...stableExtraParams })
-      .then((res) => {
-        setItems(res.items ?? []);
-        setTotal(res.total ?? 0);
-      })
-      .catch((e: Error) => setError(e.message))
-      .finally(() => setLoading(false));
-  }, [fetcher, page, pageSize, search, stableExtraParams]);
+  const reload = useCallback(
+    (quiet = false) => {
+      if (!quiet) {
+        setLoading(true);
+        setError(null);
+      }
+      fetcher({ page, page_size: pageSize, search: search || undefined, ...stableExtraParams })
+        .then((res) => {
+          setItems(res.items ?? []);
+          setTotal(res.total ?? 0);
+          if (quiet) setError(null);
+        })
+        .catch((e: Error) => {
+          if (!quiet) setError(e.message);
+        })
+        .finally(() => {
+          if (!quiet) setLoading(false);
+        });
+    },
+    [fetcher, page, pageSize, search, stableExtraParams]
+  );
+
+  // Someone changed data elsewhere → refresh this list without a spinner.
+  useLiveRefresh(() => reload(true));
 
   useEffect(() => {
     reload();
   }, [reload]);
+
+  const reloadNow = useCallback(() => reload(), [reload]);
 
   useEffect(() => {
     setPage(1);
@@ -58,6 +74,6 @@ export function usePaginatedList<T>(
     setSearch,
     loading,
     error,
-    reload,
+    reload: reloadNow,
   };
 }

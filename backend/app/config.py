@@ -51,6 +51,15 @@ class Settings(BaseSettings):
     SMTP_FROM: str = ""
     FRONTEND_URL: str = "https://hdmc-frontend.vercel.app"
 
+    # HDMC Assistant chatbot. Google Gemini (free tier, aistudio.google.com) is
+    # used when GEMINI_API_KEY is set, otherwise OpenAI. No key = chatbot hidden.
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-3.5-flash"
+    # used when the main model is overloaded (Google returns 503 at busy times)
+    GEMINI_FALLBACK_MODEL: str = "gemini-3.1-flash-lite"
+    OPENAI_API_KEY: str = ""
+    OPENAI_MODEL: str = "gpt-4.1-mini"
+
     # Observability
     SENTRY_DSN: str = ""
 

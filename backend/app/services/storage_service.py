@@ -21,6 +21,23 @@ from app.config import settings
 ALLOWED_EXTENSIONS = {"pdf", "jpg", "jpeg", "png"}
 IMAGE_EXTENSIONS = {"jpg", "jpeg", "png"}
 
+# What the first bytes of each allowed type must look like. A file renamed to
+# ".pdf" (say an .html or .exe) is rejected however it's named.
+_MAGIC = {
+    "pdf": (b"%PDF-",),
+    "jpg": (b"\xff\xd8\xff",),
+    "jpeg": (b"\xff\xd8\xff",),
+    "png": (b"\x89PNG\r\n\x1a\n",),
+}
+LINK_TTL_SECONDS = 3600
+
+
+def _safe_filename(name: str) -> str:
+    """Display name only: no folders, control characters or odd symbols."""
+    base = Path(name.replace("\\", "/")).name
+    cleaned = "".join(c if (c.isalnum() or c in " ._-()") else "_" for c in base).strip(" .")
+    return (cleaned or "file")[:120]
+
 # The cloudinary SDK reads CLOUDINARY_URL from the process environment only
 # once, the first time the `cloudinary` package is imported anywhere (it
 # self-configures a module-level singleton at import time) — a later
@@ -58,21 +75,24 @@ class StorageService:
     async def upload(self, trip_id: uuid.UUID, file: UploadFile) -> dict:
         if not file.filename or "." not in file.filename:
             raise HTTPException(status_code=400, detail="Invalid file name")
-        ext = file.filename.rsplit(".", 1)[-1].lower()
+        filename = _safe_filename(file.filename)
+        ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
         if ext not in ALLOWED_EXTENSIONS:
-            raise HTTPException(status_code=400, detail=f"File type '{ext}' not allowed")
+            raise HTTPException(status_code=400, detail="Only PDF, JPG and PNG files are allowed")
 
-        content = await file.read()
         max_size = settings.MAX_FILE_SIZE_MB * 1024 * 1024
+        content = await file.read(max_size + 1)  # never read more than the limit
         if len(content) > max_size:
-            raise HTTPException(status_code=400, detail="File too large")
+            raise HTTPException(status_code=400, detail=f"File too large (max {settings.MAX_FILE_SIZE_MB} MB)")
+        if not content.startswith(_MAGIC[ext]):
+            raise HTTPException(status_code=400, detail="This file is not a real PDF / JPG / PNG")
 
         if self.use_cloudinary:
-            return self._upload_cloudinary(trip_id, file.filename, ext, content)
-        return self._upload_local(trip_id, file.filename, ext, content)
+            return self._upload_cloudinary(trip_id, filename, ext, content)
+        return self._upload_local(trip_id, filename, ext, content)
 
     def _upload_local(self, trip_id: uuid.UUID, filename: str, ext: str, content: bytes) -> dict:
-        stored_name = f"{uuid.uuid4()}-{filename}"
+        stored_name = f"{uuid.uuid4()}.{ext}"  # never a user-chosen path
         dest = self._trip_dir(trip_id) / stored_name
         dest.write_bytes(content)
         return {
@@ -89,22 +109,40 @@ class StorageService:
         _ensure_cloudinary()
         resource_type = "image" if ext in IMAGE_EXTENSIONS else "raw"
         public_id = f"hdmc/documents/{trip_id}/{uuid.uuid4()}"
+        if resource_type == "raw":
+            public_id += f".{ext}"  # raw files keep their extension in the id
+        # "authenticated" = not reachable by plain URL; only through the
+        # signed, expiring links made in get_signed_url().
         cloudinary.uploader.upload(
             content,
             public_id=public_id,
             resource_type=resource_type,
+            type="authenticated",
             overwrite=False,
         )
         return {
             "original_filename": filename,
             "stored_filename": f"{public_id}.{ext}",
-            "storage_key": f"cloudinary:{resource_type}:{public_id}",
+            "storage_key": f"cloudinary-auth:{resource_type}:{ext}:{public_id}",
             "file_type": ext,
             "file_size_bytes": len(content),
         }
 
-    def get_signed_url(self, storage_key: str, expires_seconds: int = 3600) -> str:
+    def get_signed_url(self, storage_key: str, expires_seconds: int = LINK_TTL_SECONDS) -> str:
+        if storage_key.startswith("cloudinary-auth:"):
+            import cloudinary.utils
+
+            _ensure_cloudinary()
+            _, resource_type, ext, public_id = storage_key.split(":", 3)
+            return cloudinary.utils.private_download_url(
+                public_id,
+                "" if resource_type == "raw" else ext,
+                resource_type=resource_type,
+                type="authenticated",
+                expires_at=int(time.time()) + expires_seconds,
+            )
         if storage_key.startswith("cloudinary:"):
+            # Uploaded before 2026-11-24: public but unguessable link.
             import cloudinary.utils
 
             _ensure_cloudinary()
@@ -134,6 +172,13 @@ class StorageService:
         return hmac.compare_digest(expected, sig)
 
     def delete(self, storage_key: str) -> None:
+        if storage_key.startswith("cloudinary-auth:"):
+            import cloudinary.uploader
+
+            _ensure_cloudinary()
+            _, resource_type, _ext, public_id = storage_key.split(":", 3)
+            cloudinary.uploader.destroy(public_id, resource_type=resource_type, type="authenticated")
+            return
         if storage_key.startswith("cloudinary:"):
             import cloudinary.uploader
 
@@ -147,7 +192,11 @@ class StorageService:
             path.unlink()
 
     def resolve_path(self, storage_key: str) -> Path:
-        return self.base_path / storage_key.removeprefix("local:")
+        base = self.base_path.resolve()
+        path = (base / storage_key.removeprefix("local:")).resolve()
+        if base not in path.parents:
+            raise HTTPException(status_code=404, detail="File not found")
+        return path
 
 
 storage_service = StorageService()

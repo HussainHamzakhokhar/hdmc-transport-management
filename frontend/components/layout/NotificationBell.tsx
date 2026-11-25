@@ -6,6 +6,7 @@ import { Bell, CheckCheck } from "lucide-react";
 import { notificationsApi } from "@/lib/api";
 import type { AppNotification } from "@/types";
 import { cn } from "@/lib/utils";
+import { LIVE_EVENT, type LiveDetail } from "@/lib/live";
 
 function timeAgo(iso: string): string {
   const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
@@ -33,10 +34,18 @@ export default function NotificationBell() {
       .catch(() => {});
   }, []);
 
+  // The live checker (LiveUpdates) reports the unread count every ~20 s;
+  // reload the list only when that count or the data changed.
+  const unreadRef = useRef(0);
+  unreadRef.current = unread;
   useEffect(() => {
     load();
-    const t = setInterval(load, 60_000);
-    return () => clearInterval(t);
+    const onLive = (e: Event) => {
+      const d = (e as CustomEvent<LiveDetail>).detail;
+      if (d && (d.changed || d.unread_count !== unreadRef.current)) load();
+    };
+    window.addEventListener(LIVE_EVENT, onLive);
+    return () => window.removeEventListener(LIVE_EVENT, onLive);
   }, [load]);
 
   useEffect(() => {

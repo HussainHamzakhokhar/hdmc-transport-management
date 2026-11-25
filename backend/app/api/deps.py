@@ -6,7 +6,7 @@ from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.auth.jwt import decode_access_token
+from app.auth.jwt import decode_access_token, sessions_revoked
 from app.models.user import ApprovalStatus, User, UserRole
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login")
@@ -33,6 +33,8 @@ def get_current_user(
     user = db.query(User).filter(User.id == user_uuid).first()
     if user is None:
         raise credentials_exception
+    if sessions_revoked(user, token_data.issued_at):
+        raise credentials_exception  # signed in before a password change
     if not user.is_active or user.deleted_at is not None or user.approval_status != ApprovalStatus.APPROVED:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,

@@ -220,7 +220,7 @@ def test_email_used_once_and_password_rules(client, world, db):
                     json={"current_password": "Pass@1234", "new_password": "password123"})
     assert r.status_code == 400
     assert client.post("/api/v1/users/me/change-password", headers=H(tok),
-                       json={"current_password": "Pass@1234", "new_password": "Brick9road"}).status_code == 204
+                       json={"current_password": "Pass@1234", "new_password": "Brick9road"}).status_code == 200
 
 
 def test_form_restrictions(client, world):

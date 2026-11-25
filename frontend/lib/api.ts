@@ -573,6 +573,17 @@ export const notificationsApi = {
   markAllRead: () => request<void>("/notifications/read-all", { method: "POST" }),
 };
 
+export type ChatMsg = { role: "user" | "assistant"; content: string };
+export const assistantApi = {
+  status: () => request<{ enabled: boolean }>("/assistant/status"),
+  chat: (messages: ChatMsg[]) =>
+    request<{ reply: string }>("/assistant/chat", { method: "POST", body: JSON.stringify({ messages }) }),
+};
+
+export const liveApi = {
+  status: () => request<{ version: string; unread_count: number }>("/live"),
+};
+
 export const fuelStationsApi = {
   list: (params?: ListParams) => listRequest<FuelStation>("/fuel-stations", params),
   create: (data: Partial<FuelStation>) =>
@@ -616,7 +627,7 @@ export const materialLoadingsApi = {
 };
 
 export const paymentsApi = {
-  list: (params?: ListParams) => listRequest<Payment>("/payments/", params),
+  list: (params?: ListParams) => listRequest<Payment>("/payments", params),
   listForTrip: (tripId: string) => request<Payment[]>(`/trips/${tripId}/payments`),
   create: (tripId: string, data: Partial<Payment>, idempotencyKey?: string) =>
     request<Payment>(`/trips/${tripId}/payments`, {
@@ -659,7 +670,7 @@ export const usersApi = {
   update: (id: string, data: Partial<User & { password?: string }>) =>
     request<User>(`/users/${id}`, { method: "PATCH", body: JSON.stringify(data) }),
   changePassword: (current_password: string, new_password: string) =>
-    request<void>("/users/me/change-password", { method: "POST", body: JSON.stringify({ current_password, new_password }) }),
+    request<{ access_token: string }>("/users/me/change-password", { method: "POST", body: JSON.stringify({ current_password, new_password }) }),
   updateMe: (data: Partial<User & { password?: string; current_password?: string }>) =>
     request<User>("/users/me", { method: "PATCH", body: JSON.stringify(data) }),
 };

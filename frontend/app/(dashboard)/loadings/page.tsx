@@ -8,11 +8,12 @@ import Button from "@/components/ui/Button";
 import Input, { Select } from "@/components/ui/Input";
 import DataTable from "@/components/ui/DataTable";
 import Pill from "@/components/shared/Pill";
-import { documentsApi, materialLoadingsApi, fileUrl } from "@/lib/api";
+import { documentsApi, materialLoadingsApi } from "@/lib/api";
 import type { DispatchLookup, MaterialLoading, RoyaltyPaidBy } from "@/types";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import { usePaginatedList } from "@/hooks/usePaginatedList";
 import { useAuth } from "@/contexts/AuthContext";
+import { useReceiptViewer } from "@/components/shared/ReceiptViewer";
 
 /** Loading-point screen (crush plant, sand, bricks…): the driver shows the
  * dispatch code, the source records what it loaded and attaches its receipt. */
@@ -82,10 +83,7 @@ export default function LoadingsPage() {
     }
   }
 
-  async function openReceipt(id: string) {
-    const doc = await documentsApi.get(id).catch(() => null);
-    if (doc?.download_url) window.open(fileUrl(doc.download_url), "_blank", "noopener");
-  }
+  const { openReceipt } = useReceiptViewer();
 
   return (
     <div className="flex-1">

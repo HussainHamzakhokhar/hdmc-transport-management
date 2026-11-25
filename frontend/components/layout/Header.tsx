@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import NotificationBell from "@/components/layout/NotificationBell";
 import SceneStrip from "@/components/layout/SceneStrip";
+import OwnerFace from "@/components/brand/OwnerFace";
 import { LanguageToggle } from "@/contexts/LanguageContext";
 import { ROLE_LABELS } from "@/types";
 
@@ -51,16 +52,16 @@ export default function Header({
 
   return (
     <>
-    <header className="no-print bg-white border-b border-gray-200 pl-14 pr-6 py-4 md:px-6 flex items-center gap-4 sticky top-0 z-20">
-      <div className="flex items-center gap-2 md:hidden shrink-0">
-        <div className="bg-[#0B2545] rounded-lg p-1">
-          <img src="/logo.png" alt="HDMC" className="h-11 w-auto object-contain" />
+    <header className="no-print bg-white border-b border-gray-200 pl-14 pr-3 sm:pr-6 py-4 md:px-6 flex items-center gap-2 sm:gap-4 sticky top-0 z-20">
+      <div className="flex items-center gap-1.5 md:hidden shrink-0">
+        <div className="bg-[#0B2545] rounded-lg p-0.5">
+          <img src="/logo.png" alt="HDMC" className="h-9 w-auto object-contain" />
         </div>
-        <span className="text-sm font-bold text-primary leading-tight">HDMC</span>
+        <OwnerFace className="w-7 h-7 ring-gray-200" />
       </div>
       <div className="flex-1 min-w-0">
-        <h1 className="text-xl font-bold text-gray-900 truncate">{title}</h1>
-        {subtitle && <p className="text-sm text-gray-500 mt-0.5">{subtitle}</p>}
+        <h1 className="text-base sm:text-xl font-bold text-gray-900 truncate">{title}</h1>
+        {subtitle && <p className="text-xs sm:text-sm text-gray-500 mt-0.5 truncate">{subtitle}</p>}
       </div>
 
       {onSearchChange && (
