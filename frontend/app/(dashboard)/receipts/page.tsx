@@ -2,13 +2,14 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { FileText, ExternalLink } from "lucide-react";
+import { FileText, Eye } from "lucide-react";
 import Header from "@/components/layout/Header";
 import DataTable from "@/components/ui/DataTable";
-import { documentsApi, fileUrl } from "@/lib/api";
+import { documentsApi } from "@/lib/api";
 import type { DocumentType, TripDocument } from "@/types";
 import { formatDate, humanize } from "@/lib/utils";
 import { usePaginatedList } from "@/hooks/usePaginatedList";
+import { useReceiptViewer } from "@/components/shared/ReceiptViewer";
 
 const TYPES: DocumentType[] = [
   "BUILTY", "WEIGHBRIDGE", "ROYALTY_RECEIPT", "FUEL_RECEIPT", "MATERIAL_RECEIPT", "REACHING_RECEIPT", "PAYMENT_RECEIPT", "OTHER",
@@ -19,6 +20,7 @@ export default function ReceiptsPage() {
   const [type, setType] = useState("");
   const params = useMemo(() => ({ document_type: type || undefined }), [type]);
   const { items, total, page, pageSize, setPage, loading } = usePaginatedList<TripDocument>(documentsApi.listAll, params);
+  const { openReceipt } = useReceiptViewer();
 
   return (
     <div className="flex-1">
@@ -39,9 +41,9 @@ export default function ReceiptsPage() {
             {
               key: "open", header: "",
               render: (d) => d.download_url ? (
-                <a href={fileUrl(d.download_url)} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="text-brand-700 text-xs inline-flex items-center gap-1 hover:underline">
-                  Open <ExternalLink className="w-3 h-3" />
-                </a>
+                <button type="button" onClick={(e) => { e.stopPropagation(); openReceipt(d); }} className="text-brand-700 text-xs font-medium inline-flex items-center gap-1 hover:underline">
+                  View <Eye className="w-3.5 h-3.5" />
+                </button>
               ) : null,
             },
           ]}
@@ -52,6 +54,7 @@ export default function ReceiptsPage() {
           onPageChange={setPage}
           loading={loading}
           rowKey={(d) => d.id}
+          onRowClick={(d) => d.download_url && openReceipt(d)}
           emptyMessage="No receipts yet"
         />
       </div>

@@ -63,7 +63,7 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthSplitLayout photo="/login-bg.jpg">
+    <AuthSplitLayout>
       <form onSubmit={handleSubmit} className="space-y-5">
         <h2 className="text-xl font-semibold text-gray-800 text-center">Sign In</h2>
 

@@ -19,6 +19,7 @@ import {
 import type { Payment, Trip, Contractor, DumperOwner } from "@/types";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLiveRefresh } from "@/hooks/useLiveRefresh";
 
 const PARTY_COLORS: Record<string, string> = {
   DUMPER_OWNER: "bg-blue-100 text-blue-700",
@@ -93,8 +94,8 @@ export default function PaymentsPage() {
 
   const pageSize = 20;
 
-  const loadPayments = useCallback(() => {
-    setLoading(true);
+  const loadPayments = useCallback((quiet = false) => {
+    if (!quiet) setLoading(true);
     paymentsApi
       .list({
         page,
@@ -106,9 +107,10 @@ export default function PaymentsPage() {
         setPayments(r.items ?? []);
         setTotal(r.total ?? 0);
       })
-      .catch(() => toast.error("Failed to load payments"))
-      .finally(() => setLoading(false));
+      .catch(() => { if (!quiet) toast.error("Failed to load payments"); })
+      .finally(() => { if (!quiet) setLoading(false); });
   }, [page, partyType, partyId]);
+  useLiveRefresh(() => loadPayments(true));
 
   useEffect(() => {
     loadPayments();

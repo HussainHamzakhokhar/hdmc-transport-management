@@ -39,6 +39,8 @@ export function clearSession(): void {
   sessionStorage.removeItem(USER_KEY);
   localStorage.removeItem("hdmc_token");
   localStorage.removeItem("hdmc_user");
+  // chatbot conversations stay private to the person who signed out
+  Object.keys(sessionStorage).filter((k) => k.startsWith("hdmc_chat_")).forEach((k) => sessionStorage.removeItem(k));
 }
 
 export function getStoredUser(): User | null {

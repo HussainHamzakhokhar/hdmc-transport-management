@@ -15,6 +15,7 @@ import { useState } from "react";
 import type { UserRole } from "@/types";
 import { useSidebar } from "@/contexts/SidebarContext";
 import { RoadScene } from "@/components/brand/Illustrations";
+import OwnerFace from "@/components/brand/OwnerFace";
 interface NavItem {
   label: string;
   href: string;
@@ -81,7 +82,9 @@ export default function Sidebar() {
             {!collapsed && (
               <p className="text-white font-bold text-xs leading-none mt-1 tracking-wide">HDMC</p>
             )}
+            {collapsed && <OwnerFace className="w-7 h-7 mt-1.5" />}
           </div>
+          {!collapsed && <OwnerFace className="w-9 h-9" />}
           {!collapsed && (
             <p className="text-blue-200 text-[11px] leading-snug min-w-0 border-l border-white/10 pl-2.5">
               Hussain Digital Material Carriage Co.

@@ -24,6 +24,7 @@ import { usersApi, settingsApi } from "@/lib/api";
 import type { User, UserRole, BrandingSettings, DefaultSettings } from "@/types";
 import { formatDate } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
+import { setAccessToken } from "@/lib/auth";
 import { usePaginatedList } from "@/hooks/usePaginatedList";
 
 const ROLES: { value: UserRole; label: string }[] = [
@@ -211,8 +212,9 @@ export default function SettingsPage() {
     try {
       await usersApi.updateMe({ full_name: profileForm.full_name });
       if (profileForm.new_password) {
-        await usersApi.changePassword(profileForm.current_password, profileForm.new_password);
-        toast.success("Profile and password updated");
+        const res = await usersApi.changePassword(profileForm.current_password, profileForm.new_password);
+        setAccessToken(res.access_token); // other devices are now signed out; keep this one
+        toast.success("Password changed — you've been signed out on all other devices");
       } else {
         toast.success("Profile updated");
       }

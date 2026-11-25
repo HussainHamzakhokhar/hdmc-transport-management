@@ -15,6 +15,9 @@ os.environ.setdefault("REDIS_URL", "")
 os.environ.setdefault("SECRET_KEY", "test-secret-key-for-pytest-only")
 # Never upload test files to the real Cloudinary account from backend/.env.
 os.environ["CLOUDINARY_URL"] = ""
+# Never send real emails from tests (backend/.env has the live Gmail settings).
+for _k in ("SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD", "OPENAI_API_KEY", "GEMINI_API_KEY"):
+    os.environ[_k] = ""
 os.environ.setdefault("STORAGE_PATH", "./test_storage")
 
 from app.main import app

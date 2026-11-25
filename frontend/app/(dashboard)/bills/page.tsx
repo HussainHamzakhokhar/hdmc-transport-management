@@ -8,11 +8,13 @@ import Header from "@/components/layout/Header";
 import Button from "@/components/ui/Button";
 import Pill from "@/components/shared/Pill";
 import EmptyState from "@/components/shared/EmptyState";
-import { billsApi, documentsApi, downloadFile, fileUrl } from "@/lib/api";
+import { billsApi, documentsApi, downloadFile } from "@/lib/api";
 import type { Bill, BillsSummary, BillType } from "@/types";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { useQueryParam } from "@/hooks/useQueryParam";
+import { useLiveRefresh } from "@/hooks/useLiveRefresh";
+import { useReceiptViewer } from "@/components/shared/ReceiptViewer";
 
 const TYPE_LABELS: Record<BillType, string> = {
   TRANSPORTER: "Dumper settlement",
@@ -45,14 +47,15 @@ export default function BillsPage() {
     date_from: dateFrom || undefined, date_to: dateTo || undefined,
   }), [billType, status, dateFrom, dateTo]);
 
-  const load = useCallback(() => {
-    setLoading(true);
+  const load = useCallback((quiet = false) => {
+    if (!quiet) setLoading(true);
     billsApi.list(params)
       .then((r) => { setItems(r.items); setSummary(r.summary); })
-      .catch((e) => toast.error(e.message))
-      .finally(() => setLoading(false));
+      .catch((e) => { if (!quiet) toast.error(e.message); })
+      .finally(() => { if (!quiet) setLoading(false); });
   }, [params]);
-  useEffect(load, [load]);
+  useEffect(() => load(), [load]);
+  useLiveRefresh(() => load(true));
 
   async function tick(b: Bill) {
     const paying = b.status !== "PAID";
@@ -75,14 +78,7 @@ export default function BillsPage() {
     }
   }
 
-  async function openReceipt(id: string) {
-    try {
-      const doc = await documentsApi.get(id);
-      if (doc.download_url) window.open(fileUrl(doc.download_url), "_blank", "noopener");
-    } catch {
-      toast.error("Receipt not available");
-    }
-  }
+  const { openReceipt } = useReceiptViewer();
 
   const types = (isAdmin
     ? ["TRANSPORTER", "FUEL", "ROYALTY", "MATERIAL", "CONTRACTOR"]

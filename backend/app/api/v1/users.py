@@ -3,7 +3,7 @@ the self-service /me endpoints)."""
 import uuid
 from datetime import datetime, timezone
 from typing import Annotated, Optional
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
@@ -14,6 +14,7 @@ from app.schemas.user import (
     UserPasswordUpdate, UserSelfUpdate,
 )
 from app.auth.password import hash_password, verify_password
+from app.auth.jwt import revoke_all_sessions
 from app.api.deps import CurrentUser, RequireAdmin
 from app.core.pagination import PaginatedResponse, paginate_query
 from app.services.notification_service import notify
@@ -139,6 +140,7 @@ def update_user(
         if problem:
             raise HTTPException(status_code=400, detail=problem)
         user.password_hash = hash_password(new_password)
+        revoke_all_sessions(user)  # the person must sign in with the new password
         log_action(db, _admin.id, "RESET_PASSWORD", "user", str(user.id))
     old = {"role": user.role.value, "is_active": user.is_active}
     for field, value in data.items():
@@ -186,13 +188,20 @@ def reject(user_id: uuid.UUID, payload: RejectUserRequest, admin: RequireAdmin, 
     return _read(db, user)
 
 
-@router.post("/me/change-password", status_code=204)
+@router.post("/me/change-password")
 def change_password(
     payload: UserPasswordUpdate,
     current_user: CurrentUser,
     db: Annotated[Session, Depends(get_db)],
+    response: Response,
 ):
+    """Change your password. Every other device is signed out; this one gets
+    a fresh session (returned access token + new refresh cookie)."""
+    from app.core import security as sec
+    locked = "Too many wrong attempts. Please try again in {minutes} min."
+    sec.check_blocked("chpw", str(current_user.id), locked)
     if not verify_password(payload.current_password, current_user.password_hash):
+        sec.record_attempt("chpw", str(current_user.id), 5, 900, 900)
         raise HTTPException(status_code=400, detail="Current password is incorrect")
     problem = password_problem(payload.new_password, email=current_user.email, name=current_user.full_name)
     if problem:
@@ -200,4 +209,11 @@ def change_password(
     if payload.new_password == payload.current_password:
         raise HTTPException(status_code=400, detail="New password must be different from your old password")
     current_user.password_hash = hash_password(payload.new_password)
+    revoke_all_sessions(current_user)
+    log_action(db, current_user.id, "CHANGE_PASSWORD", "user", str(current_user.id))
     db.commit()
+    from app.api.v1.auth import _set_refresh_cookie
+    from app.auth.refresh import issue_token_pair
+    access, refresh_id = issue_token_pair(current_user)
+    _set_refresh_cookie(response, refresh_id)
+    return {"access_token": access, "token_type": "bearer"}

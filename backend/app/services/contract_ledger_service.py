@@ -16,6 +16,7 @@ from app.models.contract import Contract
 from app.models.payment import PartyType
 from app.models.trip import ReachingStatus, Trip, TripStatus
 from app.services.calculation_service import settlement_status
+from app.utils.excel_safety import neutralize_formulas
 from app.services.excel_service import (
     CURRENCY_FORMAT, HEADER_FILL, HEADER_FONT, THIN_BORDER, TOTAL_FILL, TOTAL_FONT, _apply_header,
 )
@@ -138,6 +139,7 @@ def build_contracts_workbook(contracts: list[Contract]) -> io.BytesIO:
             "Fare due", "Received", "Outstanding"],
            trip_rows, money_cols={7, 8, 9}, total_cols={7, 8, 9})
     buf = io.BytesIO()
+    neutralize_formulas(wb)
     wb.save(buf)
     buf.seek(0)
     return buf

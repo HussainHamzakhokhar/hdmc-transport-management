@@ -17,6 +17,7 @@ import type { Driver, Dumper, OfferRecipient, OfferTrip, TransportOffer } from "
 import { formatCurrency, formatDate, humanize } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { useQueryParam } from "@/hooks/useQueryParam";
+import { useLiveRefresh } from "@/hooks/useLiveRefresh";
 
 const ALL = { page: 1, page_size: 100 };
 
@@ -209,6 +210,7 @@ function RecipientOfferCard({
     if (me && me.assigned_trips > 0) offersApi.trips(o.id).then(setTrips).catch(() => setTrips([]));
   }, [me, o.id]);
   useEffect(loadTrips, [loadTrips]);
+  useLiveRefresh(loadTrips);
 
   const open = (o.status === "OPEN" || o.status === "PARTIALLY_ALLOCATED") && !o.is_expired;
   const canRespond = open && me && (me.status === "PENDING" || me.status === "ACCEPTED" || me.status === "DECLINED");
@@ -357,15 +359,16 @@ export default function OffersPage() {
     page, page_size: 10, status: statusFilter || undefined, contract_id: contractId || undefined,
   }), [page, statusFilter, contractId]);
 
-  const load = useCallback(() => {
-    setLoading(true);
+  const load = useCallback((quiet = false) => {
+    if (!quiet) setLoading(true);
     offersApi.list(params)
       .then((r) => { setOffers(r.items); setTotal(r.total); })
-      .catch((e) => toast.error(e.message))
-      .finally(() => setLoading(false));
+      .catch((e) => { if (!quiet) toast.error(e.message); })
+      .finally(() => { if (!quiet) setLoading(false); });
   }, [params]);
 
-  useEffect(load, [load]);
+  useEffect(() => load(), [load]);
+  useLiveRefresh(() => load(true));
   useEffect(() => {
     if (isAdmin || !user) return;
     dumpersApi.list(ALL).then((r) => setFleet(r.items)).catch(() => {});

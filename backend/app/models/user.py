@@ -61,6 +61,10 @@ class User(Base, UUIDMixin, TimestampMixin, SoftDeleteMixin):
     request_details: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     rejection_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
+    # Sessions (access + refresh tokens) issued before this moment are void —
+    # set on password change / reset so a stolen login stops working.
+    tokens_valid_after: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+
     # Google account subject ("sub") — identity only, never grants a role.
     google_sub: Mapped[Optional[str]] = mapped_column(String(255), unique=True, nullable=True)
 

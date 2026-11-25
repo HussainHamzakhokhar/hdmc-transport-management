@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import secrets
+import time
 import uuid
 from datetime import timedelta
 
@@ -19,14 +20,28 @@ def issue_token_pair(user: User) -> tuple[str, str]:
     access = create_access_token({"sub": str(user.id), "role": user.role.value})
     refresh_id = secrets.token_urlsafe(32)
     ttl = settings.REFRESH_TOKEN_EXPIRE_DAYS * 86400
-    refresh_store(refresh_id, str(user.id), ttl)
+    refresh_store(refresh_id, _value(str(user.id)), ttl)
     return access, refresh_id
 
 
-def rotate_refresh(refresh_id: str, role: str) -> tuple[str, str, uuid.UUID] | None:
-    user_id = refresh_get(refresh_id)
-    if not user_id:
+def _value(user_id: str) -> str:
+    return f"{user_id}|{int(time.time())}"
+
+
+def read_refresh(refresh_id: str) -> tuple[str, int] | None:
+    """(user_id, issued_at) for a live refresh token, else None."""
+    raw = refresh_get(refresh_id)
+    if not raw:
         return None
+    user_id, _, issued = raw.partition("|")
+    return user_id, int(issued or 0)
+
+
+def rotate_refresh(refresh_id: str, role: str) -> tuple[str, str, uuid.UUID] | None:
+    found = read_refresh(refresh_id)
+    if not found:
+        return None
+    user_id = found[0]
     refresh_revoke(refresh_id)
     try:
         uid = uuid.UUID(user_id)
@@ -35,7 +50,7 @@ def rotate_refresh(refresh_id: str, role: str) -> tuple[str, str, uuid.UUID] | N
     access = create_access_token({"sub": user_id, "role": role})
     new_refresh = secrets.token_urlsafe(32)
     ttl = settings.REFRESH_TOKEN_EXPIRE_DAYS * 86400
-    refresh_store(new_refresh, user_id, ttl)
+    refresh_store(new_refresh, _value(user_id), ttl)
     return access, new_refresh, uid
 
 

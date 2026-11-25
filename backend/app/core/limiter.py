@@ -17,8 +17,9 @@ def _rate_limit_key(request: Request) -> str:
         token_data = decode_access_token(auth[7:])
         if token_data is not None:
             return f"user:{token_data.user_id}"
-    client = request.client
-    return f"ip:{client.host}" if client else "ip:unknown"
+    from app.core.security import client_ip
+
+    return f"ip:{client_ip(request)}"
 
 
 limiter = Limiter(key_func=_rate_limit_key, default_limits=["100/minute"])

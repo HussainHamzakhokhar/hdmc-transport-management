@@ -3,10 +3,13 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Sidebar from "@/components/layout/Sidebar";
+import LiveUpdates from "@/components/layout/LiveUpdates";
+import AssistantChat from "@/components/layout/AssistantChat";
 import BrandLogo from "@/components/brand/BrandLogo";
 import { useAuth } from "@/contexts/AuthContext";
 import { SidebarProvider, useSidebar } from "@/contexts/SidebarContext";
 import { cn } from "@/lib/utils";
+import { ReceiptViewerProvider } from "@/components/shared/ReceiptViewer";
 
 function DashboardShell({ children }: { children: React.ReactNode }) {
   const { collapsed } = useSidebar();
@@ -54,7 +57,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <SidebarProvider>
-      <DashboardShell>{children}</DashboardShell>
+      <LiveUpdates />
+      <AssistantChat />
+      <ReceiptViewerProvider>
+        <DashboardShell>{children}</DashboardShell>
+      </ReceiptViewerProvider>
     </SidebarProvider>
   );
 }

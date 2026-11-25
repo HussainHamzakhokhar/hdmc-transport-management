@@ -15,6 +15,9 @@ from app.database import get_db
 from app.auth.password import hash_password, verify_password
 from app.auth.refresh import REFRESH_COOKIE, issue_token_pair, revoke_refresh, rotate_refresh
 from app.core.limiter import limiter
+from app.core import security as sec
+from app.auth.jwt import revoke_all_sessions, sessions_revoked
+from app.auth.refresh import read_refresh
 from app.core.redis_client import cache_get, cache_set
 from app.models.user import ApprovalStatus, User, UserRole
 from app.auth.google import GoogleAuthError, create_signup_token, read_signup_token, verify_google_id_token
@@ -42,6 +45,10 @@ class ResetPasswordRequest(BaseModel):
     token: str
     new_password: str
 
+
+# bcrypt hash of a random string: checked when the email is unknown so a
+# wrong email takes as long as a wrong password.
+_DUMMY_HASH = hash_password(secrets.token_urlsafe(16))
 
 SELF_SIGNUP_ROLES = {
     UserRole.CONTRACTOR, UserRole.ADDA_MANAGER, UserRole.DUMPER_OWNER,
@@ -131,11 +138,21 @@ def login(
     form_data: Annotated[OAuth2PasswordRequestForm, Depends()],
     db: Annotated[Session, Depends(get_db)],
 ):
+    ip = sec.client_ip(request)
+    account = email_key(form_data.username) or form_data.username.strip().lower()
+    sec.check_blocked("login-ip", ip, sec.LOCKED_MESSAGE)
+    sec.check_blocked("login-acct", account, sec.LOCKED_MESSAGE)
+
     user = db.query(User).filter(User.email == form_data.username.strip().lower(), User.deleted_at.is_(None)).first()
     if user is None:  # e.g. "a.b@gmail.com" typed for an account saved as "ab@gmail.com"
         user = db.query(User).filter(User.email_key == email_key(form_data.username), User.deleted_at.is_(None)).first()
-    if not user or not verify_password(form_data.password, user.password_hash):
+    # Always run bcrypt, so the response time doesn't reveal whether the email exists.
+    ok = verify_password(form_data.password, user.password_hash if user else _DUMMY_HASH)
+    if not user or not ok:
+        sec.record_attempt("login-acct", account, sec.LOGIN_ACCOUNT_LIMIT, sec.LOGIN_WINDOW, sec.LOGIN_LOCK)
+        sec.record_attempt("login-ip", ip, sec.LOGIN_IP_LIMIT, sec.LOGIN_WINDOW, sec.LOGIN_LOCK)
         raise HTTPException(status_code=401, detail="Incorrect email or password")
+    sec.clear("login-acct", account)
     _ensure_can_sign_in(user)
 
     user.last_login_at = datetime.now(timezone.utc)
@@ -157,6 +174,7 @@ def register_contractor(
     Drivers, Material Providers and Fuel Providers. The account stays inactive
     and PENDING until a SUPER_ADMIN approves it, confirms the role and links
     it to its Adda / owner / station / source."""
+    sec.hit(request, "register-ip", 10, 3600, "Too many sign-ups from this network. Please try again in {minutes} min.")
     if payload.requested_role not in SELF_SIGNUP_ROLES:
         raise HTTPException(status_code=400, detail="This role can't be requested")
 
@@ -244,6 +262,8 @@ def _unverified_user(db: Session, email: str) -> Optional[User]:
 @limiter.limit("10/minute")
 def verify_email(request: Request, payload: VerifyEmailRequest, db: Annotated[Session, Depends(get_db)]):
     """Confirm the sign-up email with the 6-digit code we sent."""
+    ip = sec.client_ip(request)
+    sec.check_blocked("verify-ip", ip, "Too many wrong codes. Please try again in {minutes} min.")
     user = _unverified_user(db, payload.email)
     if user is None:
         exists = db.query(User.id).filter(User.email_key == email_key(payload.email)).first()
@@ -254,6 +274,7 @@ def verify_email(request: Request, payload: VerifyEmailRequest, db: Annotated[Se
     if result == "expired":
         raise HTTPException(status_code=400, detail="This code has expired — tap \"Send a new code\"")
     if result == "wrong":
+        sec.record_attempt("verify-ip", ip, 20, 3600, 3600)
         raise HTTPException(status_code=400, detail="Wrong code — please check the email and try again")
     user.email_verified_at = datetime.now(timezone.utc)
     log_action(db, user.id, "VERIFY_EMAIL", "user", str(user.id))
@@ -266,6 +287,9 @@ def verify_email(request: Request, payload: VerifyEmailRequest, db: Annotated[Se
 @router.post("/resend-code", status_code=202)
 @limiter.limit("3/minute")
 def resend_code(request: Request, payload: ResendCodeRequest, db: Annotated[Session, Depends(get_db)]):
+    wait = "Too many codes requested. Please try again in {minutes} min."
+    sec.hit(request, "resend-ip", 10, 3600, wait)
+    sec.hit(request, "resend-acct", 5, 3600, wait, ident=email_key(payload.email))
     user = _unverified_user(db, payload.email)
     if user is not None and email_enabled():
         send_verification_code(str(user.id), user.email, user.full_name)
@@ -280,9 +304,12 @@ def google_login(
     payload: GoogleLoginRequest,
     db: Annotated[Session, Depends(get_db)],
 ):
+    ip = sec.client_ip(request)
+    sec.check_blocked("google-ip", ip, "Too many failed Google sign-ins. Please try again in {minutes} min.")
     try:
         identity = verify_google_id_token(payload.credential)
     except GoogleAuthError as exc:
+        sec.record_attempt("google-ip", ip, 20, 900, 900)
         raise HTTPException(status_code=401, detail=str(exc))
 
     user = db.query(User).filter(User.google_sub == identity["sub"], User.deleted_at.is_(None)).first()
@@ -317,14 +344,20 @@ def refresh_token(
     if not refresh_id:
         raise HTTPException(status_code=401, detail="Refresh token missing")
 
-    from app.core.redis_client import refresh_get
-    user_id = refresh_get(refresh_id)
-    if not user_id:
+    found = read_refresh(refresh_id)
+    if not found:
         raise HTTPException(status_code=401, detail="Invalid refresh token")
+    user_id, issued_at = found
 
-    user = db.query(User).filter(User.id == uuid.UUID(user_id)).first()
-    if not user or not user.is_active or user.approval_status != ApprovalStatus.APPROVED:
-        raise HTTPException(status_code=401, detail="User not found")
+    try:
+        user = db.query(User).filter(User.id == uuid.UUID(user_id)).first()
+    except ValueError:
+        user = None
+    if (not user or not user.is_active or user.deleted_at is not None
+            or user.approval_status != ApprovalStatus.APPROVED or sessions_revoked(user, issued_at)):
+        revoke_refresh(refresh_id)
+        response.delete_cookie(REFRESH_COOKIE, path="/api/v1/auth")
+        raise HTTPException(status_code=401, detail="Session expired — please sign in again")
 
     result = rotate_refresh(refresh_id, user.role.value)
     if not result:
@@ -345,20 +378,25 @@ def logout(response: Response, request: Request):
 
 
 @router.post("/forgot-password", status_code=202)
-def forgot_password(payload: ForgotPasswordRequest, db: Annotated[Session, Depends(get_db)]):
-    user = db.query(User).filter(User.email == payload.email.lower()).first()
-    if user:
+def forgot_password(request: Request, payload: ForgotPasswordRequest, db: Annotated[Session, Depends(get_db)]):
+    wait = "Too many reset requests. Please try again in {minutes} min."
+    sec.hit(request, "forgot-ip", 10, 3600, wait)
+    sec.hit(request, "forgot-acct", 3, 3600, wait, ident=email_key(payload.email))
+    user = db.query(User).filter(User.email_key == email_key(payload.email), User.deleted_at.is_(None)).first()
+    if user and user.is_active:
         token = secrets.token_urlsafe(32)
         cache_set(f"reset:{token}", str(user.id), ttl_seconds=3600)
-        if not send_password_reset(user.email, user.full_name, token):
-            print(f"[HDMC] Password reset token for {user.email}: {token}")
+        send_password_reset(user.email, user.full_name, token)  # never log the token
     return {"message": "If the email exists, a reset link was sent"}
 
 
 @router.post("/reset-password", status_code=204)
-def reset_password(payload: ResetPasswordRequest, db: Annotated[Session, Depends(get_db)]):
-    user_id = cache_get(f"reset:{payload.token}")
+def reset_password(request: Request, payload: ResetPasswordRequest, db: Annotated[Session, Depends(get_db)]):
+    ip = sec.client_ip(request)
+    sec.check_blocked("reset-ip", ip, "Too many attempts. Please try again in {minutes} min.")
+    user_id = cache_get(f"reset:{payload.token[:200]}")
     if not user_id:
+        sec.record_attempt("reset-ip", ip, 20, 3600, 3600)
         raise HTTPException(status_code=400, detail="Invalid or expired reset token")
     user = db.query(User).filter(User.id == uuid.UUID(user_id)).first()
     if not user:
@@ -369,8 +407,11 @@ def reset_password(payload: ResetPasswordRequest, db: Annotated[Session, Depends
     if verify_password(payload.new_password, user.password_hash):
         raise HTTPException(status_code=400, detail="New password must be different from your old password")
     user.password_hash = hash_password(payload.new_password)
+    revoke_all_sessions(user)  # whoever had the old password is signed out
+    sec.clear("login-acct", user.email_key)
+    log_action(db, user.id, "RESET_PASSWORD", "user", str(user.id))
     from app.core.redis_client import cache_delete
-    cache_delete(f"reset:{payload.token}")  # single use
+    cache_delete(f"reset:{payload.token[:200]}")  # single use
     db.commit()
     return None
 

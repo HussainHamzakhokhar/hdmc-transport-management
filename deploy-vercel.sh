@@ -54,6 +54,16 @@ if [ -n "$GCID" ]; then set_env "$ROOT/backend" GOOGLE_CLIENT_ID "$GCID"; fi
 eval "$(.venv/bin/python -W ignore -c "
 import shlex
 from app.config import settings as s
+print('OAK=' + shlex.quote(s.OPENAI_API_KEY)); print('OAM=' + shlex.quote(s.OPENAI_MODEL))
+print('GAK=' + shlex.quote(s.GEMINI_API_KEY)); print('GAM=' + shlex.quote(s.GEMINI_MODEL))
+")"
+if [ -n "$GAK" ]; then set_env "$ROOT/backend" GEMINI_API_KEY "$GAK"; set_env "$ROOT/backend" GEMINI_MODEL "$GAM"; fi
+if [ -n "$OAK" ]; then set_env "$ROOT/backend" OPENAI_API_KEY "$OAK"; set_env "$ROOT/backend" OPENAI_MODEL "$OAM"; fi
+if [ -z "$GAK$OAK" ]; then echo "  · chatbot not set up yet (no GEMINI_API_KEY / OPENAI_API_KEY)"; fi
+unset OAK OAM GAK GAM
+eval "$(.venv/bin/python -W ignore -c "
+import shlex
+from app.config import settings as s
 for k in ('SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASSWORD', 'SMTP_FROM'):
     print(k + '_V=' + shlex.quote(str(getattr(s, k) or '')))
 ")"
@@ -90,7 +100,7 @@ FRONTEND=$(prod_alias "$ROOT/frontend" hdmc-frontend)
 echo "  ✓ Frontend: $FRONTEND"
 
 echo "▶ Allowing the frontend to talk to the backend, redeploying backend…"
-set_env "$ROOT/backend" BACKEND_CORS_ORIGINS "[\"$FRONTEND\",\"http://localhost:3000\"]"
+set_env "$ROOT/backend" BACKEND_CORS_ORIGINS "[\"$FRONTEND\"]"
 (cd "$ROOT/backend" && $VERCEL deploy --prod --yes >/dev/null 2>&1) || { echo "  ✗ backend redeploy failed"; exit 1; }
 
 echo "▶ Checking login endpoint…"
