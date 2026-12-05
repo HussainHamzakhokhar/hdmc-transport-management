@@ -16,7 +16,7 @@ import { NAME_PROPS, PHONE_PROPS } from "@/lib/validation";
 
 const BLANK = { name: "", location: "", contact_person: "", phone: "", email: "", notes: "", is_active: true };
 
-/** Diesel / petrol pumps HDMC sends dumpers to (admin). */
+/** Diesel / petrol pumps Jeevay Rana Brothers sends dumpers to (admin). */
 export default function FuelStationsPage() {
   const { items, total, page, pageSize, setPage, search, setSearch, loading, reload } =
     usePaginatedList<FuelStation>(fuelStationsApi.list);

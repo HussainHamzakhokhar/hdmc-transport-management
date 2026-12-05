@@ -10,7 +10,7 @@ const HEIGHTS = {
 
 export type BrandLogoSize = keyof typeof HEIGHTS;
 
-export const COMPANY_NAME = "Hussain Digital Material Carriage Company";
+export const COMPANY_NAME = "Jeevay Rana Brothers Stone Suppliers";
 
 interface BrandLogoProps {
   size?: BrandLogoSize;
@@ -21,7 +21,7 @@ interface BrandLogoProps {
 }
 
 /**
- * HDMC crest. The artwork is gold/dark and must sit on navy (#0B2545).
+ * Jeevay Rana Brothers crest. The artwork is gold/dark and must sit on navy (#0B2545).
  */
 export default function BrandLogo({
   size = "md",
@@ -42,7 +42,7 @@ export default function BrandLogo({
     >
       <Image
         src="/logo.png"
-        alt="HDMC — Hussain Digital Material Carriage Company"
+        alt="Jeevay Rana Brothers Stone Suppliers"
         fill
         className="object-contain"
         sizes={`${h}px`}
@@ -62,8 +62,8 @@ export function AuthBrandHeader({
   return (
     <div className="bg-primary px-8 py-8 text-center border-b border-accent/30">
       <BrandLogo size="xl" className="mx-auto mb-3" plated={false} priority />
-      <h1 className="text-2xl font-bold text-white tracking-wide">HDMC</h1>
-      <p className="text-brand-200 text-sm mt-1 font-medium">{COMPANY_NAME}</p>
+      <h1 className="text-2xl font-bold text-white tracking-wide">Jeevay Rana Brothers</h1>
+      <p className="text-brand-200 text-sm mt-1 font-medium">Stone Suppliers</p>
       {subtitle && (
         <p className="text-white/80 text-sm mt-2">{subtitle}</p>
       )}
@@ -80,12 +80,12 @@ export function BrandLockup({ collapsed = false }: { collapsed?: boolean }) {
       <div className="flex flex-col items-center shrink-0">
         <BrandLogo size={collapsed ? "sm" : "sm"} plated={false} priority />
         {!collapsed && (
-          <p className="text-white font-bold text-[11px] leading-none mt-1 tracking-wide">HDMC</p>
+          <p className="text-white font-bold text-[11px] leading-none mt-1 tracking-wide">Jeevay Rana Brothers</p>
         )}
       </div>
       {!collapsed && (
         <p className="text-blue-200 text-[11px] leading-snug min-w-0 border-l border-white/10 pl-2.5">
-          Hussain Digital Material Carriage Co.
+          Stone Suppliers
         </p>
       )}
     </div>

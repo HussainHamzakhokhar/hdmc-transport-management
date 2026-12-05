@@ -166,7 +166,7 @@ function TransporterDashboard({ s, role }: { s: DashboardStats; role: UserRole }
         tiles={[
           { title: "Offers Received", value: s.offers_received, icon: Megaphone, accent: "blue", href: "/offers" },
           { title: "Awaiting Your Reply", value: s.offers_pending_response, icon: Hourglass, accent: "amber", href: "/offers" },
-          { title: "Accepted", value: s.offers_accepted, subtitle: `${s.offers_confirmed} confirmed by HDMC`, icon: ThumbsUp, accent: "emerald", href: "/offers" },
+          { title: "Accepted", value: s.offers_accepted, subtitle: `${s.offers_confirmed} confirmed by Jeevay Rana Brothers`, icon: ThumbsUp, accent: "emerald", href: "/offers" },
           { title: "Declined", value: s.offers_declined, icon: ThumbsDown, accent: "purple", href: "/offers" },
         ]}
       />
@@ -200,8 +200,8 @@ function ContractorDashboard({ s }: { s: DashboardStats }) {
         title="Payments"
         cols="lg:grid-cols-3"
         tiles={[
-          { title: "Amount Due to HDMC", value: money(s.pending_payments_amount), icon: Receipt, accent: "amber", href: "/bills" },
-          { title: "Paid to HDMC", value: money(s.paid_amount), icon: CheckCircle, accent: "emerald", href: "/bills" },
+          { title: "Amount Due to Jeevay Rana Brothers", value: money(s.pending_payments_amount), icon: Receipt, accent: "amber", href: "/bills" },
+          { title: "Paid to Jeevay Rana Brothers", value: money(s.paid_amount), icon: CheckCircle, accent: "emerald", href: "/bills" },
           { title: "Royalty on My Trips", value: money(s.total_royalty), icon: Banknote, accent: "yellow" },
         ]}
       />
@@ -232,7 +232,7 @@ function ProviderDashboard({ s, role }: { s: DashboardStats; role: UserRole }) {
         }
       />
       <TileGrid
-        title="Payments from HDMC"
+        title="Payments from Jeevay Rana Brothers"
         cols="lg:grid-cols-2"
         tiles={[
           { title: "Outstanding", value: money(s.pending_payments_amount), icon: Receipt, accent: "amber", href: "/bills" },
@@ -328,7 +328,7 @@ export default function DashboardPage() {
               <p className="text-amber-300 text-sm font-semibold">Assalam o Alaikum,</p>
               <h2 className="text-2xl sm:text-3xl font-bold leading-tight">{user.full_name}</h2>
               <p className="text-blue-100 text-sm mt-2">
-                Hussain Digital Material Carriage — crush, sand, bricks and soil moved from the source to your site,
+                Jeevay Rana Brothers Stone Suppliers — crush, sand, bricks and soil moved from the source to your site,
                 with every trip, fuel slip and payment on record.
               </p>
               <div className="flex flex-wrap gap-2 mt-4 text-xs">
@@ -347,7 +347,7 @@ export default function DashboardPage() {
 
         {!user.profile && role !== "SUPER_ADMIN" && (
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-800">
-            Your login isn&apos;t linked to an HDMC record yet, so there is nothing to show. Ask the HDMC administrator to
+            Your login isn&apos;t linked to a Jeevay Rana Brothers record yet, so there is nothing to show. Ask the Jeevay Rana Brothers administrator to
             link your account (Access Requests → Assign role).
           </div>
         )}
@@ -413,7 +413,7 @@ export default function DashboardPage() {
                 </div>
               </div>
               <p className="text-xs text-gray-400 mt-3">
-                HDMC pays the pump, the royalty and the material source, and recovers those amounts from the dumper&apos;s
+                Jeevay Rana Brothers pays the pump, the royalty and the material source, and recovers those amounts from the dumper&apos;s
                 fare. A royalty the contractor pays directly is not deducted.
               </p>
             </div>

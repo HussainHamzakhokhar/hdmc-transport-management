@@ -105,7 +105,7 @@ export default function AccessRequestsPage() {
           body.dumper_owner_id = form.owner;
         }
       }
-    } else if (!confirm(`Give ${target.full_name} full HDMC administrator access?`)) {
+    } else if (!confirm(`Give ${target.full_name} full Jeevay Rana Brothers administrator access?`)) {
       return;
     }
     setSaving(true);
@@ -181,7 +181,7 @@ export default function AccessRequestsPage() {
             {
               key: "org", header: tab === "ALL" ? "Linked to" : "Organisation / details", hideOnMobile: true,
               render: (u) => tab === "ALL"
-                ? <span className="text-sm">{u.profile?.name ?? (u.role === "SUPER_ADMIN" ? "HDMC" : <span className="text-amber-700">Not linked</span>)}</span>
+                ? <span className="text-sm">{u.profile?.name ?? (u.role === "SUPER_ADMIN" ? "Jeevay Rana Brothers" : <span className="text-amber-700">Not linked</span>)}</span>
                 : (
                   <div className="text-xs text-gray-600">
                     <p className="font-medium text-gray-800">{u.organization_name ?? "—"}</p>
@@ -241,7 +241,7 @@ export default function AccessRequestsPage() {
             <Select label="Role" value={form.role} onChange={(e) => setForm((f) => ({ ...f, role: e.target.value as UserRole, entity: "" }))}
               options={ROLES.map((r) => ({ value: r, label: ROLE_LABELS[r] }))} />
             {form.role === "SUPER_ADMIN" ? (
-              <p className="text-sm text-red-700 bg-red-50 rounded-lg p-3">This gives full access to every contract, payment and user. Only grant it to HDMC staff.</p>
+              <p className="text-sm text-red-700 bg-red-50 rounded-lg p-3">This gives full access to every contract, payment and user. Only grant it to Jeevay Rana Brothers staff.</p>
             ) : (
               <>
                 <div className="flex gap-4 text-sm">

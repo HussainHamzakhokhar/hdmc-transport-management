@@ -1,6 +1,6 @@
-"""The deal between a Contractor and HDMC — what was agreed, what is due for
+"""The deal between a Contractor and Jeevay Rana Brothers — what was agreed, what is due for
 the trips delivered so far, what was received, and both sides' payment ticks.
-Exportable to Excel for HDMC (all contracts) and each contractor (own only)."""
+Exportable to Excel for Jeevay Rana Brothers (all contracts) and each contractor (own only)."""
 from __future__ import annotations
 
 import io
@@ -132,7 +132,7 @@ def build_contracts_workbook(contracts: list[Contract]) -> io.BytesIO:
                 fare if delivered else None, got,
                 max((fare or 0) - got, 0) if delivered else None,
             ])
-    _sheet(wb, "Contracts", "Contractor ↔ HDMC deals", headers, rows,
+    _sheet(wb, "Contracts", "Contractor ↔ Jeevay Rana Brothers deals", headers, rows,
            money_cols={10, 12, 14, 15, 16}, total_cols={14, 15, 16})
     _sheet(wb, "Trips", "Trips under each contract",
            ["Contract #", "Trip #", "Date", "Vehicle", "Trip status", "Delivery confirmed",

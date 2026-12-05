@@ -144,7 +144,7 @@ export default function RegisterPage() {
       ) : done ? (
         <div className="space-y-4 text-center">
           <p className="text-sm text-gray-700">
-            Your request to join as <strong>{ROLE_LABELS[form.requested_role]}</strong> has been sent. The HDMC administrator
+            Your request to join as <strong>{ROLE_LABELS[form.requested_role]}</strong> has been sent. The Jeevay Rana Brothers administrator
             will review it, link your account and approve access. You can sign in after approval.
           </p>
           <Link href="/login" className="inline-block text-sm font-medium text-brand-700 hover:underline">
@@ -153,10 +153,10 @@ export default function RegisterPage() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
-          <h2 className="text-xl font-semibold text-gray-800 text-center">Request Access to HDMC</h2>
+          <h2 className="text-xl font-semibold text-gray-800 text-center">Request Access to Jeevay Rana Brothers</h2>
           {google && (
             <p className="text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-2 text-center">
-              Google account verified: <strong>{google.email}</strong>. Tell us who you are — HDMC approves every account.
+              Google account verified: <strong>{google.email}</strong>. Tell us who you are — Jeevay Rana Brothers approves every account.
             </p>
           )}
 

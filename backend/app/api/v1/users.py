@@ -85,7 +85,7 @@ def create_user(
         phone=payload.phone,
         role=payload.role,
         approval_status=ApprovalStatus.APPROVED,
-        email_verified_at=datetime.now(timezone.utc),  # created by HDMC
+        email_verified_at=datetime.now(timezone.utc),  # created by Jeevay Rana Brothers
     )
     db.add(user)
     db.flush()
@@ -130,7 +130,7 @@ def update_user(
     if user.id == _admin.id and removing_admin:
         raise HTTPException(status_code=400, detail="You can't deactivate or demote your own admin account")
     if removing_admin and _active_admin_count(db) <= 1:
-        raise HTTPException(status_code=400, detail="At least one active HDMC administrator must remain")
+        raise HTTPException(status_code=400, detail="At least one active Jeevay Rana Brothers administrator must remain")
     if data.get("is_active") and user.approval_status != ApprovalStatus.APPROVED:
         raise HTTPException(status_code=400, detail="Approve this access request (and link the account) instead")
 
@@ -161,13 +161,10 @@ def approve(user_id: uuid.UUID, payload: ApproveUserRequest, admin: RequireAdmin
     if user.id == admin.id and payload.role != UserRole.SUPER_ADMIN:
         raise HTTPException(status_code=400, detail="You can't change your own admin role")
     if user.role == UserRole.SUPER_ADMIN and payload.role != UserRole.SUPER_ADMIN and _active_admin_count(db) <= 1:
-        raise HTTPException(status_code=400, detail="At least one active HDMC administrator must remain")
-    from app.services.email_service import email_enabled
-    if was_pending and email_enabled() and user.email_verified_at is None:
-        raise HTTPException(status_code=400, detail="This person has not verified their email yet (6-digit code). Ask them to check their inbox.")
+        raise HTTPException(status_code=400, detail="At least one active Jeevay Rana Brothers administrator must remain")
     approve_user(db, admin, user, payload)
     if was_pending:
-        notify(db, [user.id], "Welcome to HDMC — your access was approved",
+        notify(db, [user.id], "Welcome to Jeevay Rana Brothers — your access was approved",
                f"Role: {payload.role.value.replace('_', ' ').title()}", link="/dashboard", category="access")
     db.commit()
     db.refresh(user)

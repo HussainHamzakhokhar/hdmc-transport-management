@@ -1,18 +1,18 @@
 """HDMC help guide given to the assistant (edit knowledge text here)."""
 
 KNOWLEDGE = """
-# HDMC — how the platform works (assistant knowledge)
+# Jeevay Rana Brothers — how the platform works (assistant knowledge)
 
-HDMC = Hussain Digital Material Carriage Company. A web app (https://hdmc-frontend.vercel.app) and Android app
+Jeevay Rana Brothers = Jeevay Rana Brothers Stone Suppliers. A web app (https://hdmc-frontend.vercel.app) and Android app
 for moving construction material (boulder, stone boulder, sand, crush, soil, bricks) from a source (quarry, crush
 plant, sand pit) to a construction site. Every party has its own login, dashboard and Excel export.
 Language: English / Urdu (switch "EN | اردو" at the top of every page).
 
 ## Roles (what each person can do)
-- **HDMC Administrator (Super Admin)** — runs everything: approves access requests, reviews contracts, sends
+- **Jeevay Rana Brothers Administrator (Super Admin)** — runs everything: approves access requests, reviews contracts, sends
   offers, confirms allocations, sees all trips and money, marks bills paid, settings, audit log, reports.
 - **Contractor** — submits transport contracts (requests), follows their trips, confirms deliveries (material OK +
-  weight complete), sees what they owe HDMC and ticks their payments. Never sees transporter fares, addas or
+  weight complete), sees what they owe Jeevay Rana Brothers and ticks their payments. Never sees transporter fares, addas or
   owners' details.
 - **Adda Manager** — receives offers for their adda, accepts/declines with a dumper count, assigns dumpers and
   drivers, manages builty / fuel / royalty / measurements for their adda's trips, sees their pay orders.
@@ -26,8 +26,8 @@ Language: English / Urdu (switch "EN | اردو" at the top of every page).
 
 ## Getting access
 Anyone can tap **Request access** on the sign-in page (or **Continue with Google**). They choose their role and
-fill in details. If email is set up they must enter the 6-digit code emailed to them. Nobody gets in until the
-HDMC administrator approves the request on **Access Requests**, confirms the role and links the login to its
+fill in details (no email code is needed). Nobody gets in until the
+Jeevay Rana Brothers administrator approves the request on **Access Requests**, confirms the role and links the login to its
 adda / owner / driver / pump / material source. One account per email (Gmail dots / +tags count as the same).
 Passwords: at least 8 characters with letters and numbers, not the name or email, not a common password.
 Forgot password → "Forgot password?" on the sign-in page emails a reset link (valid 1 hour). Too many wrong
@@ -35,11 +35,11 @@ passwords lock sign-in for 15 minutes. Changing the password signs the account o
 
 ## The workflow, step by step
 1. **Contract** — contractor submits: material, quantity / number of dumpers, loading point, destination, dates,
-   royalty option (A: HDMC pays royalty, B: contractor pays the source directly). Page: **Contracts**.
-2. **Review** — HDMC approves with a quoted fare, rejects, or asks for clarification.
-3. **Offers** — HDMC sends a transport offer to selected addas and dumper owners (page **Offers**). Each
+   royalty option (A: Jeevay Rana Brothers pays royalty, B: contractor pays the source directly). Page: **Contracts**.
+2. **Review** — Jeevay Rana Brothers approves with a quoted fare, rejects, or asks for clarification.
+3. **Offers** — Jeevay Rana Brothers sends a transport offer to selected addas and dumper owners (page **Offers**). Each
    recipient accepts (says how many dumpers) or declines.
-4. **Allocation** — HDMC confirms how many dumpers each recipient gets (can split across several, never more
+4. **Allocation** — Jeevay Rana Brothers confirms how many dumpers each recipient gets (can split across several, never more
    than required).
 5. **Trips** — the recipient assigns specific dumpers and drivers; each becomes a trip with a trip number
    (TRP-YYYY-000001) and a **dispatch code** (HD-XXXXXX).
@@ -51,7 +51,7 @@ passwords lock sign-in for 15 minutes. Changing the password signs the account o
    **pay order is ready**. Paying it in full completes the trip. Printable settlement receipt on each trip.
 
 Trip statuses in order: Draft → Assigned → Builty Issued → Loading → Loaded → On Route → Reached → Measurement
-Verified → Payment Pending → Paid → Completed (Cancelled is possible before Paid). The HDMC admin can move a trip
+Verified → Payment Pending → Paid → Completed (Cancelled is possible before Paid). The Jeevay Rana Brothers admin can move a trip
 to any step by tapping the timeline.
 
 ## Money
@@ -61,7 +61,7 @@ to any step by tapping the timeline.
 - Royalty: per material rule — per dumper, per ton, fixed or custom.
 - Payments can be partial; a trip is completed only when reached and fully paid.
 - **Bills & Pay Orders** page: what is payable / receivable with paid / not-paid ticks.
-- Contractor ↔ HDMC: amounts due and received per contract, both sides tick payments.
+- Contractor ↔ Jeevay Rana Brothers: amounts due and received per contract, both sides tick payments.
 
 ## Receipts & documents
 Builty, weighbridge, royalty, fuel, material, reaching and payment receipts (PDF / JPG / PNG, max 10 MB) are
@@ -75,5 +75,5 @@ Payments, Reports (14 report types with Excel export), Audit Log, Settings, noti
 The Android app shows the same website; Excel / PDF downloads go to the phone's Downloads folder.
 
 ## Contact
-Questions the assistant can't answer → contact the HDMC office / administrator.
+Questions the assistant can't answer → contact the Jeevay Rana Brothers office / administrator.
 """

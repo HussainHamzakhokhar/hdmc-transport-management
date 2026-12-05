@@ -17,7 +17,7 @@ import type {
 
 const ROYALTY_PAID_BY_OPTIONS = [
   { value: "", label: "Select payer…" },
-  { value: "HDMC", label: "HDMC" },
+  { value: "HDMC", label: "Jeevay Rana Brothers" },
   { value: "CONTRACTOR", label: "Contractor (directly)" },
   { value: "ADDA_MANAGER", label: "Adda Manager (legacy)" },
 ];
@@ -283,7 +283,7 @@ export default function NewTripPage() {
             <Select label="Royalty Paid By" value={form.royalty_paid_by} onChange={(e) => f("royalty_paid_by", e.target.value)} options={ROYALTY_PAID_BY_OPTIONS} />
           </div>
           <div className="mt-2 bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-700">
-            <strong>Note:</strong> Royalty, fuel and material paid by HDMC are deducted from the dumper&apos;s fare (not a royalty the contractor pays directly).
+            <strong>Note:</strong> Royalty, fuel and material paid by Jeevay Rana Brothers are deducted from the dumper&apos;s fare (not a royalty the contractor pays directly).
           </div>
         </div>
 

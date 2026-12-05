@@ -3,15 +3,15 @@
  * English label is added; anything missing simply stays in English. */
 export const UR: Record<string, string> = {
   // ── Brand / general ──────────────────────────────────────────────────────
-  "HDMC": "ایچ ڈی ایم سی",
-  "Hussain Digital Material Carriage Co.": "حسین ڈیجیٹل میٹریل کیرج کمپنی",
-  "Hussain Digital Material Carriage Company": "حسین ڈیجیٹل میٹریل کیرج کمپنی",
-  "HDMC — Hussain Digital Material Carriage Company": "ایچ ڈی ایم سی — حسین ڈیجیٹل میٹریل کیرج کمپنی",
+  "Jeevay Rana Brothers": "جیوے رانا برادرز",
+  "Jeevay Rana Brothers Stone Suppliers": "جیوے رانا برادرز اسٹون سپلائرز",
+  "Stone Suppliers": "اسٹون سپلائرز",
+  "Contact Us": "رابطہ کریں",
   "Digital transportation management system for construction material carriage": "تعمیراتی میٹریل کی ترسیل کا ڈیجیٹل نظام",
   "Smart Transport.": "سمارٹ ٹرانسپورٹ۔",
   "Stronger Future.": "مضبوط مستقبل۔",
   "Assalam o Alaikum,": "السلام علیکم،",
-  "Hussain Digital Material Carriage — crush, sand, bricks and soil moved from the source to your site, with every trip, fuel slip and payment on record.":
+  "Jeevay Rana Brothers Stone Suppliers — crush, sand, bricks and soil moved from the source to your site, with every trip, fuel slip and payment on record.":
     "حسین ڈیجیٹل میٹریل کیرج — کرش، ریت، اینٹیں اور مٹی ذریعہ سے آپ کی سائٹ تک، ہر ٹرپ، ڈیزل پرچی اور ادائیگی کے ریکارڈ کے ساتھ۔",
   "End-to-end trip, royalty, and payment tracking for every contractor, adda, and dumper owner on one platform.":
     "ہر ٹھیکیدار، اڈہ اور ڈمپر مالک کے لیے ٹرپ، رائلٹی اور ادائیگی کا مکمل حساب ایک جگہ۔",
@@ -233,7 +233,7 @@ export const UR: Record<string, string> = {
 
   // ── Roles ────────────────────────────────────────────────────────────────
   "Super Admin": "ایڈمن",
-  "HDMC Administrator": "ایچ ڈی ایم سی ایڈمن",
+  "Jeevay Rana Brothers Administrator": "جیوے رانا برادرز ایڈمن",
   "Adda Manager": "اڈہ مینیجر",
   "Adda manager": "اڈہ مینیجر",
   "Adda Manager (legacy)": "اڈہ مینیجر (پرانا)",
@@ -320,7 +320,7 @@ export const UR: Record<string, string> = {
   "Forgot password?": "پاس ورڈ بھول گئے؟",
   "Forgot Password": "پاس ورڈ بھول گئے",
   "Request access": "رسائی کی درخواست",
-  "Request Access to HDMC": "ایچ ڈی ایم سی تک رسائی کی درخواست",
+  "Request Access to Jeevay Rana Brothers": "جیوے رانا برادرز تک رسائی کی درخواست",
   "Back to Sign In": "لاگ اِن پر واپس",
   "I am a *": "میں ہوں *",
   "I need dumpers to carry material to my site": "مجھے سائٹ تک میٹریل کے لیے ڈمپر چاہئیں",
@@ -350,7 +350,7 @@ export const UR: Record<string, string> = {
   "Password can't contain your name": "پاس ورڈ میں آپ کا نام نہ ہو",
   "This password is too common — choose another": "یہ پاس ورڈ بہت عام ہے — کوئی اور چنیں",
   "New password must be different from your old password": "نیا پاس ورڈ پرانے سے مختلف ہو",
-  "This email has already been used for an HDMC account. Please use a different email.":
+  "This email has already been used for a Jeevay Rana Brothers account. Please use a different email.":
     "یہ ای میل پہلے ہی ایک اکاؤنٹ کے لیے استعمال ہو چکی ہے۔ براہ کرم دوسری ای میل استعمال کریں۔",
   "Send Request": "درخواست بھیجیں",
   "Check your email": "اپنی ای میل دیکھیں",
@@ -363,8 +363,8 @@ export const UR: Record<string, string> = {
   "✓ Email verified": "✓ ای میل تصدیق شدہ",
   "Email not verified yet": "ای میل کی ابھی تصدیق نہیں ہوئی",
   "Your request to join as": "آپ کی شمولیت کی درخواست بطور",
-  "has been sent. The HDMC administrator will review it, link your account and approve access. You can sign in after approval.":
-    "بھیج دی گئی ہے۔ ایچ ڈی ایم سی ایڈمن جائزہ لے کر منظوری دے گا۔ منظوری کے بعد آپ لاگ اِن کر سکیں گے۔",
+  "has been sent. The Jeevay Rana Brothers administrator will review it, link your account and approve access. You can sign in after approval.":
+    "بھیج دی گئی ہے۔ جیوے رانا برادرز ایڈمن جائزہ لے کر منظوری دے گا۔ منظوری کے بعد آپ لاگ اِن کر سکیں گے۔",
   "Google account verified:": "گوگل اکاؤنٹ تصدیق شدہ:",
   "Enter your email and we'll send you a reset link.": "اپنی ای میل لکھیں، ہم ری سیٹ لنک بھیجیں گے۔",
   "Send Reset Link": "ری سیٹ لنک بھیجیں",
@@ -379,12 +379,12 @@ export const UR: Record<string, string> = {
   // ── Dashboard ────────────────────────────────────────────────────────────
   "Unable to load dashboard": "ڈیش بورڈ لوڈ نہیں ہو سکا",
   "Is the backend running? Check API connection.": "سرور سے رابطہ نہیں ہو سکا۔",
-  "Your login isn't linked to an HDMC record yet, so there is nothing to show. Ask the HDMC administrator to link your account (Access Requests → Assign role).":
-    "آپ کا لاگ اِن ابھی کسی ریکارڈ سے منسلک نہیں۔ ایچ ڈی ایم سی ایڈمن سے رابطہ کریں۔",
+  "Your login isn't linked to a Jeevay Rana Brothers record yet, so there is nothing to show. Ask the Jeevay Rana Brothers administrator to link your account (Access Requests → Assign role).":
+    "آپ کا لاگ اِن ابھی کسی ریکارڈ سے منسلک نہیں۔ جیوے رانا برادرز ایڈمن سے رابطہ کریں۔",
   "Trip Status Breakdown": "ٹرپس کی حیثیت",
   "How the dumper settlement is calculated (average per trip)": "ڈمپر کی ادائیگی کا حساب (فی ٹرپ اوسط)",
-  "HDMC pays the pump, the royalty and the material source, and recovers those amounts from the dumper's fare. A royalty the contractor pays directly is not deducted.":
-    "ایچ ڈی ایم سی پمپ، رائلٹی اور میٹریل کی ادائیگی کرتا ہے اور یہ رقم ڈمپر کے کرایہ سے کاٹتا ہے۔ ٹھیکیدار کی براہ راست ادا کردہ رائلٹی نہیں کٹتی۔",
+  "Jeevay Rana Brothers pays the pump, the royalty and the material source, and recovers those amounts from the dumper's fare. A royalty the contractor pays directly is not deducted.":
+    "جیوے رانا برادرز پمپ، رائلٹی اور میٹریل کی ادائیگی کرتا ہے اور یہ رقم ڈمپر کے کرایہ سے کاٹتا ہے۔ ٹھیکیدار کی براہ راست ادا کردہ رائلٹی نہیں کٹتی۔",
   "Recent Trips": "حالیہ ٹرپس",
   "Active Trips": "جاری ٹرپس",
   "Today's Trips": "آج کے ٹرپس",
@@ -407,10 +407,10 @@ export const UR: Record<string, string> = {
   "Outstanding Payments": "واجب الادا ادائیگیاں",
   "Outstanding to Pay": "ادا کرنا باقی",
   "Outstanding (to be paid to you)": "باقی (آپ کو ملنا ہے)",
-  "Payments from HDMC": "ایچ ڈی ایم سی سے ادائیگیاں",
-  "Amount Due to HDMC": "ایچ ڈی ایم سی کو واجب",
+  "Payments from Jeevay Rana Brothers": "جیوے رانا برادرز سے ادائیگیاں",
+  "Amount Due to Jeevay Rana Brothers": "جیوے رانا برادرز کو واجب",
   "Due from Contractors": "ٹھیکیداروں سے واجب",
-  "Paid to HDMC": "ایچ ڈی ایم سی کو ادا",
+  "Paid to Jeevay Rana Brothers": "جیوے رانا برادرز کو ادا",
   "Unpaid Bills": "غیر ادا شدہ بل",
   "Fuel supplied": "فراہم کردہ ڈیزل",
   "Litres Supplied": "فراہم کردہ لیٹر",
@@ -440,8 +440,8 @@ export const UR: Record<string, string> = {
   "New Contract": "نیا ٹھیکہ",
   "Create Directly": "براہ راست بنائیں",
   "No contracts yet": "ابھی کوئی ٹھیکہ نہیں",
-  "Your contracts are visible only to you and the HDMC administrator. HDMC arranges the dumpers and keeps you updated here.":
-    "آپ کے ٹھیکے صرف آپ اور ایچ ڈی ایم سی ایڈمن دیکھ سکتے ہیں۔ ایچ ڈی ایم سی ڈمپروں کا انتظام کرتا ہے اور یہاں آپ کو آگاہ رکھتا ہے۔",
+  "Your contracts are visible only to you and the Jeevay Rana Brothers administrator. Jeevay Rana Brothers arranges the dumpers and keeps you updated here.":
+    "آپ کے ٹھیکے صرف آپ اور جیوے رانا برادرز ایڈمن دیکھ سکتے ہیں۔ جیوے رانا برادرز ڈمپروں کا انتظام کرتا ہے اور یہاں آپ کو آگاہ رکھتا ہے۔",
   "Search project or contract #…": "منصوبہ یا ٹھیکہ نمبر تلاش کریں…",
   "Project / Route": "منصوبہ / راستہ",
   "Project Name": "منصوبے کا نام",
@@ -477,13 +477,13 @@ export const UR: Record<string, string> = {
   "Contractor directly": "ٹھیکیدار براہ راست",
   "Contractor (directly)": "ٹھیکیدار (براہ راست)",
   "Contractor notes:": "ٹھیکیدار کے نوٹس:",
-  "HDMC note:": "ایچ ڈی ایم سی نوٹ:",
-  "HDMC asked:": "ایچ ڈی ایم سی نے پوچھا:",
-  "Notes for HDMC": "ایچ ڈی ایم سی کے لیے نوٹس",
-  "Note to HDMC (optional)": "ایچ ڈی ایم سی کے لیے نوٹ (اختیاری)",
+  "Jeevay Rana Brothers note:": "جیوے رانا برادرز نوٹ:",
+  "Jeevay Rana Brothers asked:": "جیوے رانا برادرز نے پوچھا:",
+  "Notes for Jeevay Rana Brothers": "جیوے رانا برادرز کے لیے نوٹس",
+  "Note to Jeevay Rana Brothers (optional)": "جیوے رانا برادرز کے لیے نوٹ (اختیاری)",
   "Save Draft": "مسودہ محفوظ کریں",
-  "Send to HDMC": "ایچ ڈی ایم سی کو بھیجیں",
-  "Sent to HDMC": "ایچ ڈی ایم سی کو بھیج دیا",
+  "Send to Jeevay Rana Brothers": "جیوے رانا برادرز کو بھیجیں",
+  "Sent to Jeevay Rana Brothers": "جیوے رانا برادرز کو بھیج دیا",
   "Cancel Contract": "ٹھیکہ منسوخ کریں",
   "Contract created": "ٹھیکہ بن گیا",
   "Contract updated": "ٹھیکہ اپ ڈیٹ ہو گیا",
@@ -493,17 +493,17 @@ export const UR: Record<string, string> = {
   "Ask for Clarification": "وضاحت مانگیں",
   "Mark Under Review": "زیرِ جائزہ کریں",
   "Message to contractor (required to reject / ask)": "ٹھیکیدار کے لیے پیغام",
-  "Internal HDMC notes (never shown to contractor)": "اندرونی نوٹس (ٹھیکیدار کو نظر نہیں آتے)",
+  "Internal Jeevay Rana Brothers notes (never shown to contractor)": "اندرونی نوٹس (ٹھیکیدار کو نظر نہیں آتے)",
   "Quoted to contractor:": "ٹھیکیدار کو بتایا گیا:",
   "Publish Offer": "پیشکش شائع کریں",
   "Publish offer": "پیشکش شائع کریں",
   "Publish Offer to Addas / Owners": "اڈوں / مالکان کو پیشکش",
-  "Payment between contractor and HDMC": "ٹھیکیدار اور ایچ ڈی ایم سی کے درمیان ادائیگی",
+  "Payment between contractor and Jeevay Rana Brothers": "ٹھیکیدار اور جیوے رانا برادرز کے درمیان ادائیگی",
   "Contractor payment": "ٹھیکیدار کی ادائیگی",
   "Deal value": "سودے کی مالیت",
-  "Received by HDMC": "ایچ ڈی ایم سی کو موصول",
+  "Received by Jeevay Rana Brothers": "جیوے رانا برادرز کو موصول",
   "Contractor: I have paid": "ٹھیکیدار: میں نے ادائیگی کر دی",
-  "HDMC: payment received": "ایچ ڈی ایم سی: ادائیگی موصول",
+  "Jeevay Rana Brothers: payment received": "جیوے رانا برادرز: ادائیگی موصول",
   "Not ticked yet": "ابھی نشان نہیں لگا",
   "Submitted → in progress": "جمع ← جاری",
 
@@ -523,7 +523,7 @@ export const UR: Record<string, string> = {
   "Can supply": "فراہم کر سکتے ہیں",
   "Dumpers I can supply": "میں کتنے ڈمپر دے سکتا ہوں",
   "Accepted — Confirm": "قبول — تصدیق کریں",
-  "Accepted — HDMC will confirm your allocation": "قبول — ایچ ڈی ایم سی تصدیق کرے گا",
+  "Accepted — Jeevay Rana Brothers will confirm your allocation": "قبول — جیوے رانا برادرز تصدیق کرے گا",
   "Awaiting your allocation": "آپ کی تقسیم کا انتظار",
   "Assign Dumpers & Drivers": "ڈمپر اور ڈرائیور لگائیں",
   "Transport rate (PKR)": "ٹرانسپورٹ ریٹ (روپے)",
@@ -541,9 +541,9 @@ export const UR: Record<string, string> = {
   "Select at least one Adda or Dumper Owner": "کم از کم ایک اڈہ یا ڈمپر مالک منتخب کریں",
   "Select at least one dumper": "کم از کم ایک ڈمپر منتخب کریں",
   "Recipients see only the offer below — not the contractor or your quoted price.": "وصول کنندگان صرف یہ پیشکش دیکھتے ہیں — ٹھیکیدار یا آپ کا ریٹ نہیں۔",
-  "New offers from HDMC will appear here and in your notifications.": "ایچ ڈی ایم سی کی نئی پیشکشیں یہاں اور اطلاعات میں آئیں گی۔",
-  "Accept an offer to tell HDMC how many dumpers you can send. HDMC confirms the final allocation.":
-    "پیشکش قبول کر کے بتائیں کتنے ڈمپر بھیج سکتے ہیں۔ حتمی تقسیم ایچ ڈی ایم سی کرے گا۔",
+  "New offers from Jeevay Rana Brothers will appear here and in your notifications.": "جیوے رانا برادرز کی نئی پیشکشیں یہاں اور اطلاعات میں آئیں گی۔",
+  "Accept an offer to tell Jeevay Rana Brothers how many dumpers you can send. Jeevay Rana Brothers confirms the final allocation.":
+    "پیشکش قبول کر کے بتائیں کتنے ڈمپر بھیج سکتے ہیں۔ حتمی تقسیم جیوے رانا برادرز کرے گا۔",
   "Approve a contract and publish an offer from the Contracts page.": "ٹھیکے کے صفحے سے ٹھیکہ منظور کر کے پیشکش شائع کریں۔",
   "Could not load addas / owners": "اڈے / مالکان لوڈ نہیں ہو سکے",
 
@@ -617,11 +617,11 @@ export const UR: Record<string, string> = {
   "− Material": "− میٹریل",
   "= Net Payment": "= خالص ادائیگی",
   "Net Payment": "خالص ادائیگی",
-  "HDMC commission": "ایچ ڈی ایم سی کمیشن",
+  "Jeevay Rana Brothers commission": "جیوے رانا برادرز کمیشن",
   "Paid so far": "اب تک ادا",
   "Balance": "بقایا",
   "Pay to:": "ادائیگی بنام:",
-  "For HDMC (signature)": "ایچ ڈی ایم سی (دستخط)",
+  "For Jeevay Rana Brothers (signature)": "جیوے رانا برادرز (دستخط)",
   "Delivery:": "ڈیلیوری:",
   "Not confirmed yet": "ابھی تصدیق نہیں ہوئی",
   "Royalty & Delivery": "رائلٹی اور ڈیلیوری",
@@ -689,7 +689,7 @@ export const UR: Record<string, string> = {
   "Remarks (required if something is wrong)": "تبصرہ (اگر کچھ غلط ہو تو لازمی)",
   "Confirm Delivery": "ڈیلیوری کی تصدیق کریں",
   "Please write what is wrong (remarks) before sending.": "بھیجنے سے پہلے لکھیں کہ کیا غلط ہے۔",
-  "You did not tick both checks. HDMC will be told there is a problem. Send?": "آپ نے دونوں نشان نہیں لگائے۔ ایچ ڈی ایم سی کو مسئلے کی اطلاع دی جائے گی۔ بھیجیں؟",
+  "You did not tick both checks. Jeevay Rana Brothers will be told there is a problem. Send?": "آپ نے دونوں نشان نہیں لگائے۔ جیوے رانا برادرز کو مسئلے کی اطلاع دی جائے گی۔ بھیجیں؟",
   "Confirm that the material is OK and the weight is complete? This releases the dumper's payment.":
     "کیا میٹریل ٹھیک اور وزن پورا ہے؟ اس سے ڈمپر کی ادائیگی جاری ہو جائے گی۔",
   "Checks": "تصدیقیں",
@@ -872,7 +872,7 @@ export const UR: Record<string, string> = {
   "Create a new one": "نیا بنائیں",
   "Signing up (with email or Google) never grants access by itself. Approving confirms the role and links the login to the Adda, owner, pump or material source it acts for.":
     "صرف رجسٹر ہونے سے رسائی نہیں ملتی۔ منظوری سے کردار طے ہوتا ہے اور لاگ اِن متعلقہ اڈے، مالک، پمپ یا ذریعہ سے منسلک ہوتا ہے۔",
-  "This gives full access to every contract, payment and user. Only grant it to HDMC staff.": "اس سے ہر ٹھیکے، ادائیگی اور صارف تک مکمل رسائی ملتی ہے۔ صرف ایچ ڈی ایم سی عملے کو دیں۔",
+  "This gives full access to every contract, payment and user. Only grant it to Jeevay Rana Brothers staff.": "اس سے ہر ٹھیکے، ادائیگی اور صارف تک مکمل رسائی ملتی ہے۔ صرف جیوے رانا برادرز عملے کو دیں۔",
 
   // ── Materials / marketplace ──────────────────────────────────────────────
   "Add Material": "میٹریل شامل کریں",
@@ -1048,11 +1048,11 @@ export const UR: Record<string, string> = {
   "Received by:": "وصول کنندہ:",
   "Tick a box to record the full outstanding amount as paid (a payment record and audit entry are created). Partial payments can be recorded on the Payments page. Dumper settlement = fare − commission − fuel − royalty − material. The trip completes by itself once the contractor confirmed delivery and the settlement is paid.":
     "پوری باقی رقم ادا شدہ درج کرنے کے لیے خانے پر نشان لگائیں۔ جزوی ادائیگی ادائیگیوں کے صفحے پر درج کریں۔ ڈمپر کی ادائیگی = کرایہ − کمیشن − ڈیزل − رائلٹی − میٹریل۔ ٹھیکیدار کی ڈیلیوری تصدیق اور ادائیگی کے بعد ٹرپ خود مکمل ہو جاتا ہے۔",
-  "Royalty, fuel and material paid by HDMC are deducted from the dumper's fare (not a royalty the contractor pays directly).":
-    "ایچ ڈی ایم سی کی ادا کردہ رائلٹی، ڈیزل اور میٹریل ڈمپر کے کرایہ سے کٹتے ہیں (ٹھیکیدار کی براہ راست ادا کردہ رائلٹی نہیں)۔",
-  "New to HDMC (contractor, adda, dumper owner, driver, pump or material source)?": "ایچ ڈی ایم سی میں نئے ہیں (ٹھیکیدار، اڈہ، ڈمپر مالک، ڈرائیور، پمپ یا میٹریل ذریعہ)؟",
+  "Royalty, fuel and material paid by Jeevay Rana Brothers are deducted from the dumper's fare (not a royalty the contractor pays directly).":
+    "جیوے رانا برادرز کی ادا کردہ رائلٹی، ڈیزل اور میٹریل ڈمپر کے کرایہ سے کٹتے ہیں (ٹھیکیدار کی براہ راست ادا کردہ رائلٹی نہیں)۔",
+  "New to Jeevay Rana Brothers (contractor, adda, dumper owner, driver, pump or material source)?": "جیوے رانا برادرز میں نئے ہیں (ٹھیکیدار، اڈہ، ڈمپر مالک، ڈرائیور، پمپ یا میٹریل ذریعہ)؟",
   "Incorrect email or password": "ای میل یا پاس ورڈ غلط ہے",
-  "Your access request is waiting for HDMC administrator approval.": "آپ کی درخواست ایچ ڈی ایم سی ایڈمن کی منظوری کی منتظر ہے۔",
+  "Your access request is waiting for Jeevay Rana Brothers administrator approval.": "آپ کی درخواست جیوے رانا برادرز ایڈمن کی منظوری کی منتظر ہے۔",
   "Continue with Google": "گوگل کے ساتھ جاری رکھیں",
   "Opening Google…": "گوگل کھل رہا ہے…",
   "Google sign-in did not complete. Please try again.": "گوگل سائن اِن مکمل نہیں ہوا۔ دوبارہ کوشش کریں۔",
@@ -1066,9 +1066,9 @@ export const UR: Record<string, string> = {
   "Delete": "حذف کریں",
   "Deleting…": "حذف ہو رہا ہے…",
   "Receipt deleted": "رسید حذف ہو گئی",
-  "Ask HDMC": "ایچ ڈی ایم سی سے پوچھیں",
-  "HDMC Assistant": "ایچ ڈی ایم سی اسسٹنٹ",
-  "Answers from your own HDMC data": "آپ کے اپنے ایچ ڈی ایم سی ڈیٹا سے جواب",
+  "Ask Jeevay Rana Brothers": "جیوے رانا برادرز سے پوچھیں",
+  "Jeevay Rana Brothers Assistant": "جیوے رانا برادرز اسسٹنٹ",
+  "Answers from your own Jeevay Rana Brothers data": "آپ کے اپنے جیوے رانا برادرز ڈیٹا سے جواب",
   "Type your question…": "اپنا سوال لکھیں…",
   "Thinking…": "سوچ رہا ہے…",
   "AI can make mistakes — check important figures on the page.": "اے آئی غلطی کر سکتا ہے — اہم اعداد صفحے پر ضرور دیکھیں۔",

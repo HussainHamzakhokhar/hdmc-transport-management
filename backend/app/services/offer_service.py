@@ -1,8 +1,8 @@
 """Transportation offer workflow.
 
-Contract (private) -> HDMC publishes TransportOffer to selected Addas / Dumper
+Contract (private) -> Jeevay Rana Brothers publishes TransportOffer to selected Addas / Dumper
 Owners -> each recipient accepts (saying how many dumpers it can supply) or
-declines -> HDMC confirms an allocation per recipient (partial allocation
+declines -> Jeevay Rana Brothers confirms an allocation per recipient (partial allocation
 across several recipients is normal) -> the recipient assigns specific
 dumpers/drivers, which creates trips in the existing Trip workflow, each with
 a dispatch code for the pump and the loading point.
@@ -306,7 +306,7 @@ def respond(
     return offer
 
 
-# ── HDMC confirms allocation ─────────────────────────────────────────────────
+# ── Jeevay Rana Brothers confirms allocation ─────────────────────────────────────────────────
 
 def confirm_allocation(
     db: Session, offer_id: uuid.UUID, recipient_id: uuid.UUID, dumpers: int, admin: User,

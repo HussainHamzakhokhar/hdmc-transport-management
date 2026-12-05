@@ -58,8 +58,8 @@ def _hash(code: str) -> str:
 
 def _wrap(title: str, body_html: str) -> str:
     return f"""<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden">
-<div style="background:#0b2a4a;color:#fff;padding:16px 20px"><b style="font-size:18px">HDMC</b>
-<div style="font-size:12px;color:#f6b26b">Hussain Digital Material Carriage Co.</div></div>
+<div style="background:#0b2a4a;color:#fff;padding:16px 20px"><b style="font-size:18px">Jeevay Rana Brothers</b>
+<div style="font-size:12px;color:#f6b26b">Jeevay Rana Brothers Stone Suppliers</div></div>
 <div style="padding:20px;color:#111827"><h2 style="margin:0 0 12px;font-size:18px">{title}</h2>{body_html}
 <p style="color:#6b7280;font-size:12px;margin-top:24px">If you did not ask for this, ignore this email.</p></div></div>"""
 
@@ -71,9 +71,9 @@ def send_verification_code(user_id: str, email: str, name: str) -> bool:
     cache_set(f"verify:{user_id}", {"h": _hash(code), "tries": 0}, ttl_seconds=CODE_TTL_SECONDS)
     return send_email(
         email, f"HDMC verification code: {code}",
-        f"Assalam o Alaikum {name},\n\nYour HDMC verification code is {code}\nIt is valid for 15 minutes.\n\nHDMC",
+        f"Assalam o Alaikum {name},\n\nYour Jeevay Rana Brothers verification code is {code}\nIt is valid for 15 minutes.\n\nHDMC",
         _wrap("Verify your email",
-              f"<p>Assalam o Alaikum {name},</p><p>Your HDMC verification code is:</p>"
+              f"<p>Assalam o Alaikum {name},</p><p>Your Jeevay Rana Brothers verification code is:</p>"
               f"<p style='font-size:32px;letter-spacing:8px;font-weight:bold;color:#0b2a4a'>{code}</p>"
               f"<p>It is valid for 15 minutes.</p>"),
     )
@@ -96,7 +96,7 @@ def check_verification_code(user_id: str, code: str) -> str:
 def send_password_reset(email: str, name: str, token: str) -> bool:
     link = f"{settings.FRONTEND_URL.rstrip('/')}/reset-password?token={token}"
     return send_email(
-        email, "Reset your HDMC password",
+        email, "Reset your Jeevay Rana Brothers password",
         f"Assalam o Alaikum {name},\n\nOpen this link to set a new password (valid 1 hour):\n{link}\n\nHDMC",
         _wrap("Reset your password",
               f"<p>Assalam o Alaikum {name},</p><p>Tap the button to set a new password. The link works for 1 hour.</p>"

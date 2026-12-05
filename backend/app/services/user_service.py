@@ -1,4 +1,4 @@
-"""Linking login accounts to HDMC entities, and access-request approval."""
+"""Linking login accounts to Jeevay Rana Brothers entities, and access-request approval."""
 from __future__ import annotations
 
 from typing import Optional
@@ -152,7 +152,7 @@ def approve_user(db: Session, admin: User, user: User, req: ApproveUserRequest) 
                description=f"Linked to {entity}" if entity else None)
 
 
-EMAIL_USED_MESSAGE = "This email has already been used for an HDMC account. Please use a different email."
+EMAIL_USED_MESSAGE = "This email has already been used for a Jeevay Rana Brothers account. Please use a different email."
 
 
 def email_taken(db: Session, email: str) -> bool:

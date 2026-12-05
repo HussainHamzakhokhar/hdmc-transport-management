@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-HDMC (Hussain Digital Material Carriage) — construction-material transport management. FastAPI + SQLAlchemy 2 + Alembic backend (`backend/`), Next.js 15 App Router (React 19) + TypeScript + Tailwind frontend (`frontend/`). The Android app is a Capacitor WebView in `~/Desktop/HDMC/mobile` that loads the live website, so website changes reach the app without a rebuild.
+HDMC, shown to users as **Jeevay Rana Brothers Stone Suppliers** since 2026-12-05 (keep internal `HDMC` enum values/IDs; user-facing text says Jeevay Rana Brothers; footer in `components/layout/SiteFooter.tsx`; no email code at sign-up) — construction-material transport management. FastAPI + SQLAlchemy 2 + Alembic backend (`backend/`), Next.js 15 App Router (React 19) + TypeScript + Tailwind frontend (`frontend/`). The Android app is a Capacitor WebView in `~/Desktop/HDMC/mobile` that loads the live website, so website changes reach the app without a rebuild.
 
 ## Owner
 Non-developer owner: explain in plain language, step by step. Never ask for secrets in chat — have them pasted into a local file. Claude cannot run prod deploys / Vercel env writes; give the owner one `! bash ...` command to run.

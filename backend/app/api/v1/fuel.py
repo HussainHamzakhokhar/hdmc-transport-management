@@ -167,7 +167,7 @@ def confirm_fuel(fuel_id: uuid.UUID, current_user: CurrentUser, db: Annotated[Se
         if f.fuel_station_id is None or f.fuel_station_id != get_fuel_station_id_for_user(db, current_user):
             raise HTTPException(status_code=404, detail="Fuel record not found")
     elif current_user.role != UserRole.SUPER_ADMIN:
-        raise HTTPException(status_code=403, detail="Only the pump (or HDMC) can confirm fuel")
+        raise HTTPException(status_code=403, detail="Only the pump (or Jeevay Rana Brothers) can confirm fuel")
     if f.confirmed_at is None:
         f.confirmed_by, f.confirmed_at = current_user.id, datetime.now(timezone.utc)
         log_action(db, current_user.id, "CONFIRM", "fuel", str(f.id), None, "CONFIRMED")

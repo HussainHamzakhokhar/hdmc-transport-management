@@ -13,7 +13,7 @@ import { formatCurrency } from "@/lib/utils";
 
 const ALL = { page: 1, page_size: 100 };
 
-/** HDMC publishes a transportation offer from an approved contract to the
+/** Jeevay Rana Brothers publishes a transportation offer from an approved contract to the
  * Addas / Dumper Owners it selects. Only offer details travel — never the
  * contractor's identity. */
 export default function PublishOfferModal({
@@ -165,7 +165,7 @@ export default function PublishOfferModal({
             <Input label="Distance (km)" type="number" min={0} value={form.distance_km} onChange={set("distance_km")} />
             <Input label="Expected loading date" type="date" value={form.expected_loading_date} onChange={set("expected_loading_date")} />
             <Input label="Offer expires" type="datetime-local" value={form.expires_at} onChange={set("expires_at")} />
-            <Select label="HDMC commission" value={form.commission_type} onChange={set("commission_type")}
+            <Select label="Jeevay Rana Brothers commission" value={form.commission_type} onChange={set("commission_type")}
               options={[{ value: "FIXED_AMOUNT", label: "Fixed amount (PKR)" }, { value: "PERCENTAGE", label: "Percentage (%)" }]} />
             <Input label={form.commission_type === "PERCENTAGE" ? "Commission %" : "Commission per trip (PKR)"} type="number" min={0}
               step="any" value={form.commission_value} onChange={set("commission_value")}

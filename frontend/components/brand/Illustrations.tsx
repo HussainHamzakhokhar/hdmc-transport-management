@@ -1,4 +1,4 @@
-/** Flat business illustrations in the HDMC palette (navy + amber): dumpers,
+/** Flat business illustrations in the Jeevay Rana Brothers palette (navy + amber): dumpers,
  * loaders, crush plants, pumps, weighbridges, sites, contracts and receipts.
  * Pure SVG — no images to download, crisp on every screen, print-hidden by
  * the containers that use them. */

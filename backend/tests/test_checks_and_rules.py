@@ -244,7 +244,7 @@ def test_form_restrictions(client, world):
     assert r.status_code == 201, r.text
 
 
-def test_email_code_verification(client, world, db, monkeypatch):
+def test_signup_needs_no_email_code(client, world, db, monkeypatch):
     import re
     from app.config import settings
     from app.services import email_service
@@ -257,21 +257,12 @@ def test_email_code_verification(client, world, db, monkeypatch):
     r = client.post("/api/v1/auth/register", json={
         "full_name": "Bilal Ahmed", "email": "bilal.ahmed@gmail.com", "password": "Kh7#tree-road",
         "requested_role": "DUMPER_OWNER"})
-    assert r.status_code == 201 and r.json()["verification_required"] is True
-    code = re.search(r"\b(\d{6})\b", sent[-1][1]).group(1)
+    # No 6-digit code at sign-up any more (owner's request): nothing is emailed and
+    # the admin can approve straight away.
+    assert r.status_code == 201 and not r.json().get("verification_required")
+    assert sent == []
     u = db.query(User).filter(User.email == "bilal.ahmed@gmail.com").first()
-
     admin = login(client, "admin@t.pk")
-    r = client.post(f"/api/v1/users/{u.id}/approve", headers=H(admin), json={"role": "DUMPER_OWNER", "create_new": True})
-    assert r.status_code == 400 and "verified" in _err(r)
-
-    wrong = "000000" if code != "000000" else "111111"
-    r = client.post("/api/v1/auth/verify-email", json={"email": "bilal.ahmed@gmail.com", "code": wrong})
-    assert r.status_code == 400 and "Wrong code" in _err(r)
-    r = client.post("/api/v1/auth/verify-email", json={"email": "BilalAhmed@gmail.com", "code": code})
-    assert r.status_code == 200
-    db.expire_all()
-    assert db.query(User).filter(User.id == u.id).first().email_verified_at is not None
     r = client.post(f"/api/v1/users/{u.id}/approve", headers=H(admin), json={"role": "DUMPER_OWNER", "create_new": True})
     assert r.status_code == 200, r.text
 

@@ -10,6 +10,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { SidebarProvider, useSidebar } from "@/contexts/SidebarContext";
 import { cn } from "@/lib/utils";
 import { ReceiptViewerProvider } from "@/components/shared/ReceiptViewer";
+import SiteFooter from "@/components/layout/SiteFooter";
 
 function DashboardShell({ children }: { children: React.ReactNode }) {
   const { collapsed } = useSidebar();
@@ -25,6 +26,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
         )}
       >
         {children}
+        <SiteFooter className="mt-auto pb-20 sm:pb-4" />
       </div>
     </div>
   );
@@ -45,8 +47,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div className="min-h-screen flex items-center justify-center bg-primary">
         <div className="text-center">
           <BrandLogo size="xl" className="mx-auto mb-4" plated={false} priority />
-          <p className="text-white font-semibold">HDMC</p>
-          <p className="text-blue-200 text-xs mt-1">Hussain Digital Material Carriage Company</p>
+          <p className="text-white font-semibold">Jeevay Rana Brothers</p>
+          <p className="text-blue-200 text-xs mt-1">Stone Suppliers</p>
           <p className="text-blue-200 text-sm mt-2">Loading…</p>
         </div>
       </div>

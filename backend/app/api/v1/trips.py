@@ -332,7 +332,7 @@ def update_trip(
     db: Annotated[Session, Depends(get_db)],
 ):
     if current_user.role not in {UserRole.SUPER_ADMIN, UserRole.ADDA_MANAGER}:
-        raise HTTPException(status_code=403, detail="Only HDMC and the adda manager can edit a trip")
+        raise HTTPException(status_code=403, detail="Only Jeevay Rana Brothers and the adda manager can edit a trip")
     trip = get_trip_by_id(db, trip_id, requesting_user=current_user)
     if not trip:
         raise HTTPException(status_code=404, detail="Trip not found")
@@ -386,7 +386,7 @@ def trip_transition(
     if not trip:
         raise HTTPException(status_code=404, detail="Trip not found")
 
-    # HDMC administrators can set the timeline to any step (forward or back).
+    # Jeevay Rana Brothers administrators can set the timeline to any step (forward or back).
     admin_override = current_user.role == UserRole.SUPER_ADMIN
     transition_trip(db, trip, body.to_status, user_id=current_user.id, admin_override=admin_override)
     if trip.dumper:

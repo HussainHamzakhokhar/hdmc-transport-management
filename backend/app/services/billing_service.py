@@ -1,15 +1,15 @@
-"""Bills / pay orders — one consolidated list of what HDMC owes and is owed.
+"""Bills / pay orders — one consolidated list of what Jeevay Rana Brothers owes and is owed.
 
 Rows are derived from the financial records (never stored twice):
 - TRANSPORTER  dumper settlement per trip = net dumper payment
                (gross fare − commission − fuel − royalty − material deducted),
                paid via Payments
-- FUEL         each pump fuel record HDMC must pay the station
-- ROYALTY      each royalty HDMC pays the material source (option A)
-- MATERIAL     each material loading HDMC pays the source for
-- CONTRACTOR   receivable: the fare HDMC quoted the contractor per trip
+- FUEL         each pump fuel record Jeevay Rana Brothers must pay the station
+- ROYALTY      each royalty Jeevay Rana Brothers pays the material source (option A)
+- MATERIAL     each material loading Jeevay Rana Brothers pays the source for
+- CONTRACTOR   receivable: the fare Jeevay Rana Brothers quoted the contractor per trip
 
-HDMC pays the pump and the material source (their own rows) and recovers
+Jeevay Rana Brothers pays the pump and the material source (their own rows) and recovers
 those amounts from the transporter's settlement — each is deducted exactly
 once, via the trip's fuel_amount / royalty_deducted / material_deducted.
 A royalty the contractor pays the source directly is never deducted.

@@ -10,7 +10,7 @@ import { documentsApi, fileUrl } from "@/lib/api";
 import type { TripDocument } from "@/types";
 import { formatDate, humanize } from "@/lib/utils";
 
-/** Opens any receipt / document inside HDMC: picture or PDF shown in a tidy
+/** Opens any receipt / document inside Jeevay Rana Brothers: picture or PDF shown in a tidy
  * card with its trip, type and date, plus a Download button that saves it
  * with a readable name ("Fuel Receipt - TRP-2026-000012 - 2026-11-24.pdf")
  * instead of a random code. Works in the Android app too (download goes to
@@ -136,7 +136,7 @@ export function ReceiptViewerProvider({ children }: { children: React.ReactNode 
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-base leading-tight">{doc ? humanize(doc.document_type) : "Receipt"}</p>
-                <p className="text-xs text-white/75 mt-0.5">Hussain Digital Material Carriage Company</p>
+                <p className="text-xs text-white/75 mt-0.5">Jeevay Rana Brothers Stone Suppliers</p>
               </div>
               <button type="button" onClick={close} className="p-1.5 rounded-lg hover:bg-white/15" aria-label="Close">
                 <X className="w-5 h-5" />

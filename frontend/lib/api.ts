@@ -500,7 +500,7 @@ export const contractsApi = {
     id: string,
     data: { action: ContractReviewAction; note?: string; fare_per_trip?: number; royalty_payer?: RoyaltyPaidBy; supplier_id?: string; admin_notes?: string }
   ) => request<Contract>(`/contracts/${id}/review`, { method: "POST", body: JSON.stringify(data) }),
-  /** Contractor ticks "I have paid"; HDMC ticks "payment received". */
+  /** Contractor ticks "I have paid"; Jeevay Rana Brothers ticks "payment received". */
   confirmPayment: (id: string, confirmed: boolean) =>
     request<Contract>(`/contracts/${id}/payment-confirm`, { method: "POST", body: JSON.stringify({ confirmed }) }),
   exportExcel: () => downloadFile("/contracts/export", "HDMC_contracts.xlsx"),

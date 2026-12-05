@@ -39,7 +39,7 @@ function OfferFacts({ o }: { o: TransportOffer }) {
     [ClipboardList, "Material", o.material_name ? `${o.material_name}${o.quantity ? ` · ${o.quantity} ${o.quantity_unit ?? ""}` : ""}` : "—"],
     [CalendarClock, "Loading date", formatDate(o.expected_loading_date)],
     [Hash, "Rate", <span key="r" className="font-semibold text-gray-900">{rateText(o)}</span>],
-    [Hash, "HDMC commission", commissionText(o)],
+    [Hash, "Jeevay Rana Brothers commission", commissionText(o)],
   ];
   if (o.supplier_name) facts.push([MapPin, "Load at", o.supplier_name]);
   if (o.fuel_station_name) facts.push([MapPin, "Fuel at", `${o.fuel_station_name}${o.fuel_limit_liters ? ` · up to ${o.fuel_limit_liters} L/trip` : ""}`]);
@@ -224,7 +224,7 @@ function RecipientOfferCard({
         dumpers_offered: action === "ACCEPT" ? parseInt(dumpersOffered, 10) : undefined,
         note: note || undefined,
       });
-      toast.success(action === "ACCEPT" ? "Accepted — HDMC will confirm your allocation" : "Offer declined");
+      toast.success(action === "ACCEPT" ? "Accepted — Jeevay Rana Brothers will confirm your allocation" : "Offer declined");
       onChange();
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Could not respond");
@@ -276,7 +276,7 @@ function RecipientOfferCard({
         <div className="border-t border-gray-100 pt-3 flex flex-wrap items-end gap-3">
           <Input label="Dumpers I can supply" type="number" min={1} max={o.remaining_dumpers} className="w-28"
             value={dumpersOffered} onChange={(e) => setDumpersOffered(e.target.value)} />
-          <Input label="Note to HDMC (optional)" className="w-64" value={note} onChange={(e) => setNote(e.target.value)} />
+          <Input label="Note to Jeevay Rana Brothers (optional)" className="w-64" value={note} onChange={(e) => setNote(e.target.value)} />
           <Button loading={busy} icon={<CheckCircle className="w-4 h-4" />} onClick={() => respond("ACCEPT")}>
             {me?.status === "ACCEPTED" ? "Update" : "Accept"}
           </Button>
@@ -286,13 +286,13 @@ function RecipientOfferCard({
         </div>
       )}
       {me?.status === "ACCEPTED" && (
-        <p className="text-sm text-teal-700 bg-teal-50 rounded-lg p-2">You offered {me.dumpers_offered} dumper(s). HDMC will call / confirm how many to send.</p>
+        <p className="text-sm text-teal-700 bg-teal-50 rounded-lg p-2">You offered {me.dumpers_offered} dumper(s). Jeevay Rana Brothers will call / confirm how many to send.</p>
       )}
 
       {me?.status === "CONFIRMED" && (
         <div className="border-t border-gray-100 pt-3 space-y-2">
           <p className="text-sm text-emerald-800 bg-emerald-50 rounded-lg p-2">
-            HDMC confirmed {me.dumpers_confirmed} dumper(s). {me.assigned_trips} assigned{slotsLeft > 0 ? ` — assign ${slotsLeft} more to receive dispatch codes for the pump and loading point.` : "."}
+            Jeevay Rana Brothers confirmed {me.dumpers_confirmed} dumper(s). {me.assigned_trips} assigned{slotsLeft > 0 ? ` — assign ${slotsLeft} more to receive dispatch codes for the pump and loading point.` : "."}
           </p>
           {slotsLeft > 0 && o.status !== "CANCELLED" && (
             <Button icon={<Truck className="w-4 h-4" />} onClick={() => setAssignOpen(true)}>Assign Dumpers & Drivers</Button>
@@ -394,7 +394,7 @@ export default function OffersPage() {
             ))}
           </select>
           {!isAdmin && (
-            <p className="text-xs text-gray-500">Accept an offer to tell HDMC how many dumpers you can send. HDMC confirms the final allocation.</p>
+            <p className="text-xs text-gray-500">Accept an offer to tell Jeevay Rana Brothers how many dumpers you can send. Jeevay Rana Brothers confirms the final allocation.</p>
           )}
         </div>
 
@@ -402,7 +402,7 @@ export default function OffersPage() {
         {!loading && offers.length === 0 && (
           <EmptyState
             title="No offers"
-            description={isAdmin ? "Approve a contract and publish an offer from the Contracts page." : "New offers from HDMC will appear here and in your notifications."}
+            description={isAdmin ? "Approve a contract and publish an offer from the Contracts page." : "New offers from Jeevay Rana Brothers will appear here and in your notifications."}
             icon={<Users className="w-8 h-8" />}
           />
         )}

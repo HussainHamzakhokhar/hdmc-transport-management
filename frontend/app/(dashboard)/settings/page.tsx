@@ -79,7 +79,7 @@ export default function SettingsPage() {
   const [approvingId, setApprovingId] = useState<string | null>(null);
 
   const [branding, setBranding] = useState<BrandingSettings>({
-    company_name: "HDMC - Hussain Digital Material Carriage Company",
+    company_name: "Jeevay Rana Brothers Stone Suppliers",
     logo_url: "",
   });
   const [defaults, setDefaults] = useState<DefaultSettings>({
@@ -509,7 +509,7 @@ export default function SettingsPage() {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src="/logo.png"
-                        alt="HDMC logo"
+                        alt="Jeevay Rana Brothers logo"
                         className="h-16 object-contain mx-auto"
                       />
                     </div>

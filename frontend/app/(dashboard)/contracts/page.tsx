@@ -52,8 +52,8 @@ function RoyaltyChoice({ value, onChange }: { value: RoyaltyPaidBy; onChange: (v
     <fieldset className="space-y-2">
       <legend className="text-sm font-medium text-gray-700 mb-1">Royalty to the material source</legend>
       {([
-        ['HDMC', 'HDMC pays the royalty', 'HDMC quotes you the complete fare including royalty.'],
-        ['CONTRACTOR', 'I pay the royalty directly', 'HDMC quotes the fare without royalty; upload the royalty receipt for billing.'],
+        ['HDMC', 'Jeevay Rana Brothers pays the royalty', 'Jeevay Rana Brothers quotes you the complete fare including royalty.'],
+        ['CONTRACTOR', 'I pay the royalty directly', 'Jeevay Rana Brothers quotes the fare without royalty; upload the royalty receipt for billing.'],
       ] as const).map(([v, title, hint]) => (
         <label key={v} className={`flex gap-3 p-3 border rounded-lg cursor-pointer ${value === v ? 'border-brand-500 bg-brand-50' : 'border-gray-200'}`}>
           <input type="radio" name="royalty_payer" checked={value === v} onChange={() => onChange(v)} className="mt-1" />
@@ -172,10 +172,10 @@ export default function ContractsPage() {
         if (!saveAsDraft && ['DRAFT', 'CLARIFICATION_REQUESTED'].includes(editingRequest.status)) {
           await contractsApi.submit(editingRequest.id);
         }
-        toast.success(saveAsDraft ? 'Saved' : 'Sent to HDMC');
+        toast.success(saveAsDraft ? 'Saved' : 'Sent to Jeevay Rana Brothers');
       } else {
         await contractsApi.submitRequest({ ...payload, save_as_draft: saveAsDraft });
-        toast.success(saveAsDraft ? 'Draft saved' : 'Contract sent to HDMC for review');
+        toast.success(saveAsDraft ? 'Draft saved' : 'Contract sent to Jeevay Rana Brothers for review');
       }
       setRequestOpen(false);
       reload();
@@ -307,14 +307,14 @@ export default function ContractsPage() {
       <div className="p-4 sm:p-6">
         {isContractor && (
           <p className="text-sm text-gray-500 mb-4">
-            Your contracts are visible only to you and the HDMC administrator. HDMC arranges the dumpers and keeps you
+            Your contracts are visible only to you and the Jeevay Rana Brothers administrator. Jeevay Rana Brothers arranges the dumpers and keeps you
             updated here.
           </p>
         )}
         {!loading && contracts.length === 0 && !search && !statusFilter ? (
           <EmptyState
             title="No contracts yet"
-            description={isContractor ? 'Click "New Contract" to request dumpers from HDMC' : 'Contracts submitted by contractors appear here'}
+            description={isContractor ? 'Click "New Contract" to request dumpers from Jeevay Rana Brothers' : 'Contracts submitted by contractors appear here'}
             icon={<FileText className="w-8 h-8" />}
           />
         ) : (
@@ -352,7 +352,7 @@ export default function ContractsPage() {
                     <div className="mt-0.5">
                       <span className={c.contractor_paid_confirmed_at ? 'text-emerald-700' : 'text-gray-400'}>{c.contractor_paid_confirmed_at ? '✓' : '○'} Contractor</span>
                       {' · '}
-                      <span className={c.admin_received_confirmed_at ? 'text-emerald-700' : 'text-gray-400'}>{c.admin_received_confirmed_at ? '✓' : '○'} HDMC</span>
+                      <span className={c.admin_received_confirmed_at ? 'text-emerald-700' : 'text-gray-400'}>{c.admin_received_confirmed_at ? '✓' : '○'} Jeevay Rana Brothers</span>
                     </div>
                   </div>
                 ),
@@ -412,7 +412,7 @@ export default function ContractsPage() {
         <div className="space-y-4">
           {editingRequest?.review_note && editingRequest.status === 'CLARIFICATION_REQUESTED' && (
             <div className="bg-orange-50 border border-orange-200 text-orange-800 text-sm rounded-lg p-3">
-              <strong>HDMC asked:</strong> {editingRequest.review_note}
+              <strong>Jeevay Rana Brothers asked:</strong> {editingRequest.review_note}
             </div>
           )}
           <Input label="Project / site name" required value={requestForm.project_name} onChange={setReq('project_name')} placeholder="e.g. Islamabad Highway Package 2" />
@@ -434,7 +434,7 @@ export default function ContractsPage() {
           </div>
           <RoyaltyChoice value={requestForm.royalty_payer} onChange={(v) => setRequestForm((f) => ({ ...f, royalty_payer: v }))} />
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Notes for HDMC</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Notes for Jeevay Rana Brothers</label>
             <textarea value={requestForm.notes} onChange={setReq('notes')} rows={2} className={textareaClass} />
           </div>
           <div className="flex flex-wrap justify-end gap-3 pt-2">
@@ -443,7 +443,7 @@ export default function ContractsPage() {
               <Button variant="secondary" type="button" loading={saving} onClick={() => submitRequest(true)}>Save Draft</Button>
             )}
             <Button type="button" loading={saving} icon={<Send className="w-4 h-4" />} onClick={() => submitRequest(false)}>
-              {editingRequest && editingRequest.status === 'SUBMITTED' ? 'Save Changes' : 'Send to HDMC'}
+              {editingRequest && editingRequest.status === 'SUBMITTED' ? 'Save Changes' : 'Send to Jeevay Rana Brothers'}
             </Button>
           </div>
         </div>
@@ -464,7 +464,7 @@ export default function ContractsPage() {
               <Info label="Dumpers required" value={viewing.required_dumpers} />
               <Info label="Quantity" value={viewing.quantity != null ? `${viewing.quantity} ${viewing.quantity_unit ?? ''}` : undefined} />
               <Info label="Dates" value={`${formatDate(viewing.start_date)}${viewing.end_date ? ` → ${formatDate(viewing.end_date)}` : ''}`} />
-              <Info label="Royalty paid by" value={viewing.royalty_payer === 'HDMC' ? 'HDMC (included in fare)' : viewing.royalty_payer === 'CONTRACTOR' ? 'Contractor directly' : humanize(viewing.royalty_payer)} />
+              <Info label="Royalty paid by" value={viewing.royalty_payer === 'HDMC' ? 'Jeevay Rana Brothers (included in fare)' : viewing.royalty_payer === 'CONTRACTOR' ? 'Contractor directly' : humanize(viewing.royalty_payer)} />
               <Info label="Fare per dumper (quoted)" value={viewing.fare_per_trip != null ? formatCurrency(viewing.fare_per_trip) : 'Not quoted yet'} />
               <Info label="Trips" value={`${viewing.completed_trips ?? 0} completed of ${viewing.trip_count ?? 0}`} />
               {isAdmin && <Info label="Allocated dumpers" value={`${viewing.allocated_dumpers ?? 0} of ${viewing.required_dumpers ?? '—'}`} />}
@@ -472,17 +472,17 @@ export default function ContractsPage() {
             </div>
             {viewing.fare_per_trip != null && (
               <div className="rounded-lg border border-gray-200 p-3 space-y-3">
-                <p className="text-sm font-semibold text-gray-900">Payment between contractor and HDMC</p>
+                <p className="text-sm font-semibold text-gray-900">Payment between contractor and Jeevay Rana Brothers</p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
                   <Info label="Deal value" value={viewing.deal_value != null ? formatCurrency(viewing.deal_value) : '—'} />
                   <Info label={`Due (${viewing.delivered_trips ?? 0} trips delivered)`} value={formatCurrency(viewing.amount_due ?? 0)} />
-                  <Info label="Received by HDMC" value={formatCurrency(viewing.amount_received ?? 0)} />
+                  <Info label="Received by Jeevay Rana Brothers" value={formatCurrency(viewing.amount_received ?? 0)} />
                   <Info label="Outstanding" value={formatCurrency(viewing.outstanding ?? 0)} />
                 </div>
                 <div className="flex flex-col sm:flex-row gap-3">
                   {([
                     { side: 'contractor', label: 'Contractor: I have paid', at: viewing.contractor_paid_confirmed_at, mine: isContractor },
-                    { side: 'admin', label: 'HDMC: payment received', at: viewing.admin_received_confirmed_at, mine: isAdmin },
+                    { side: 'admin', label: 'Jeevay Rana Brothers: payment received', at: viewing.admin_received_confirmed_at, mine: isAdmin },
                   ] as const).map((t) => (
                     <label key={t.side} className={`flex-1 flex items-center gap-2 rounded-lg border px-3 py-2 text-sm ${t.at ? 'border-emerald-300 bg-emerald-50' : 'border-gray-200'} ${t.mine ? 'cursor-pointer' : 'opacity-80'}`}>
                       <input type="checkbox" className="w-5 h-5" checked={!!t.at} disabled={!t.mine}
@@ -504,7 +504,7 @@ export default function ContractsPage() {
             )}
             {viewing.notes && <p className="text-sm text-gray-700 bg-gray-50 rounded-lg p-3"><span className="text-gray-500">Contractor notes:</span> {viewing.notes}</p>}
             {viewing.review_note && (
-              <p className="text-sm bg-orange-50 border border-orange-200 text-orange-800 rounded-lg p-3"><strong>HDMC note:</strong> {viewing.review_note}</p>
+              <p className="text-sm bg-orange-50 border border-orange-200 text-orange-800 rounded-lg p-3"><strong>Jeevay Rana Brothers note:</strong> {viewing.review_note}</p>
             )}
 
             {isAdmin && REVIEWABLE.includes(viewing.status) && (
@@ -514,7 +514,7 @@ export default function ContractsPage() {
                   <Input label="Fare per dumper to quote (PKR)" type="number" min={0} value={review.fare_per_trip} onChange={(e) => setReview((r) => ({ ...r, fare_per_trip: e.target.value }))}
                     hint={viewing.royalty_payer === 'CONTRACTOR' ? 'Excluding royalty' : 'Including royalty'} />
                   <Select label="Royalty paid by" value={review.royalty_payer} onChange={(e) => setReview((r) => ({ ...r, royalty_payer: e.target.value }))}
-                    options={[{ value: '', label: 'As requested' }, { value: 'HDMC', label: 'HDMC' }, { value: 'CONTRACTOR', label: 'Contractor directly' }]} />
+                    options={[{ value: '', label: 'As requested' }, { value: 'HDMC', label: 'Jeevay Rana Brothers' }, { value: 'CONTRACTOR', label: 'Contractor directly' }]} />
                   <Select label="Material source" value={review.supplier_id} onChange={(e) => setReview((r) => ({ ...r, supplier_id: e.target.value }))}
                     options={[{ value: '', label: '—' }, ...suppliers.map((s) => ({ value: s.id, label: s.name }))]} />
                 </div>
@@ -523,7 +523,7 @@ export default function ContractsPage() {
                   <textarea rows={2} value={review.note} onChange={(e) => setReview((r) => ({ ...r, note: e.target.value }))} className={textareaClass} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Internal HDMC notes (never shown to contractor)</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Internal Jeevay Rana Brothers notes (never shown to contractor)</label>
                   <textarea rows={2} value={review.admin_notes} onChange={(e) => setReview((r) => ({ ...r, admin_notes: e.target.value }))} className={textareaClass} />
                 </div>
                 <div className="flex flex-wrap gap-2 justify-end">
@@ -564,9 +564,9 @@ export default function ContractsPage() {
               )}
               {isContractor && ['DRAFT', 'CLARIFICATION_REQUESTED'].includes(viewing.status) && (
                 <Button icon={<Send className="w-4 h-4" />} onClick={async () => {
-                  try { await contractsApi.submit(viewing.id); toast.success('Sent to HDMC'); await refreshViewing(viewing.id); }
+                  try { await contractsApi.submit(viewing.id); toast.success('Sent to Jeevay Rana Brothers'); await refreshViewing(viewing.id); }
                   catch (err) { toast.error(err instanceof Error ? err.message : 'Failed'); }
-                }}>Send to HDMC</Button>
+                }}>Send to Jeevay Rana Brothers</Button>
               )}
               {((isContractor && [...CONTRACTOR_EDITABLE, 'UNDER_REVIEW', 'APPROVED'].includes(viewing.status)) ||
                 (isAdmin && !['CANCELLED', 'COMPLETED', 'REJECTED'].includes(viewing.status))) && (
@@ -595,7 +595,7 @@ export default function ContractsPage() {
             <Input label="Start Date" type="date" value={adminForm.start_date} onChange={setAdm('start_date')} />
             <Input label="End Date" type="date" value={adminForm.end_date} onChange={setAdm('end_date')} />
             <Select label="Royalty paid by" value={adminForm.royalty_payer} onChange={setAdm('royalty_payer')}
-              options={[{ value: '', label: '—' }, { value: 'HDMC', label: 'HDMC' }, { value: 'CONTRACTOR', label: 'Contractor directly' }]} />
+              options={[{ value: '', label: '—' }, { value: 'HDMC', label: 'Jeevay Rana Brothers' }, { value: 'CONTRACTOR', label: 'Contractor directly' }]} />
             <Select label="Status" value={adminForm.status} onChange={setAdm('status')}
               options={ADMIN_STATUSES.map((s) => ({ value: s, label: contractStatusLabel(s) }))} />
           </div>

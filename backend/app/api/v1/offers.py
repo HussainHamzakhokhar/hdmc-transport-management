@@ -1,5 +1,5 @@
-"""Transportation offers — HDMC publishes, Addas / Dumper Owners respond,
-HDMC confirms allocations, recipients assign dumpers (creating trips).
+"""Transportation offers — Jeevay Rana Brothers publishes, Addas / Dumper Owners respond,
+Jeevay Rana Brothers confirms allocations, recipients assign dumpers (creating trips).
 
 Recipients see only what they need to decide: never the Contractor, the
 contract number, HDMC's contractor price or the other recipients."""
