@@ -206,7 +206,7 @@ def _build_stats(db: Session, user: User, trip_query) -> DashboardStats:
             func.coalesce(func.sum(Trip.royalty_amount), 0),
             func.coalesce(func.sum(Trip.net_dumper_payment), 0),
         ).one()
-        if user.role != UserRole.CONTRACTOR:  # transporter money is internal to HDMC
+        if user.role != UserRole.CONTRACTOR:  # transporter money is internal to Jeevay Rana Brothers
             stats.total_gross_fare = Decimal(str(fin[0]))
             stats.total_commission = Decimal(str(fin[1]))
             stats.total_fuel = Decimal(str(fin[2]))

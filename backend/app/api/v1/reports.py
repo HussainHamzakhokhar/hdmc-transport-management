@@ -16,7 +16,7 @@ from app.tasks.report_tasks import queue_export_job
 
 router = APIRouter(prefix="/reports", tags=["Reports"])
 
-# Reports expose transporter fares, commission and fuel — internal to HDMC and
+# Reports expose transporter fares, commission and fuel — internal to Jeevay Rana Brothers and
 # the transporter. Other roles export their own dashboard (/dashboard/export).
 REPORT_ROLES = {"SUPER_ADMIN", "ADDA_MANAGER", "DUMPER_OWNER"}
 

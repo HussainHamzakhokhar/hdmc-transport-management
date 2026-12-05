@@ -43,7 +43,7 @@ def global_search(
     dumpers, _ = list_dumpers(db, requesting_user=current_user, page=1, page_size=5, search=q)
     results += [{"type": "dumper", "id": str(d.id), "label": d.vehicle_number} for d in dumpers]
 
-    if current_user.role.value == "SUPER_ADMIN":  # contractor identities stay with HDMC
+    if current_user.role.value == "SUPER_ADMIN":  # contractor identities stay with Jeevay Rana Brothers
         contractors = db.query(Contractor).filter(Contractor.name.ilike(f"%{q}%")).limit(5).all()
         results += [{"type": "contractor", "id": str(c.id), "label": c.name} for c in contractors]
     if current_user.role.value in ("SUPER_ADMIN", "ADDA_MANAGER"):

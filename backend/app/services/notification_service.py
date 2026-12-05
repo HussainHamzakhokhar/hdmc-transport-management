@@ -1,4 +1,4 @@
-"""Create in-app notifications for the people behind HDMC entities."""
+"""Create in-app notifications for the people behind Jeevay Rana Brothers entities."""
 from __future__ import annotations
 
 import uuid

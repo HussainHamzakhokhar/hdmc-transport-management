@@ -1,7 +1,7 @@
 """Google ID-token verification and the short-lived sign-up token.
 
-Google only proves *who* someone is. It never grants an HDMC role: a person
-without an approved HDMC account is sent to the access-request form."""
+Google only proves *who* someone is. It never grants a Jeevay Rana Brothers role: a person
+without an approved Jeevay Rana Brothers account is sent to the access-request form."""
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone

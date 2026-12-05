@@ -1,5 +1,5 @@
 /**
- * HDMC — Shared TypeScript types matching FastAPI Pydantic schemas.
+ * Jeevay Rana Brothers — Shared TypeScript types matching FastAPI Pydantic schemas.
  */
 
 // ── Enums ────────────────────────────────────────────────────────────────────
@@ -24,7 +24,7 @@ export const UserRole = {
 };
 
 export const ROLE_LABELS: Record<UserRole, string> = {
-  SUPER_ADMIN: "HDMC Administrator",
+  SUPER_ADMIN: "Jeevay Rana Brothers Administrator",
   ADDA_MANAGER: "Adda Manager",
   CONTRACTOR: "Contractor",
   DUMPER_OWNER: "Dumper Owner",

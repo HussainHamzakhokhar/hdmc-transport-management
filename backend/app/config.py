@@ -5,7 +5,7 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     # Application
-    APP_NAME: str = "HDMC - Hussain Digital Material Carriage Company"
+    APP_NAME: str = "Jeevay Rana Brothers Stone Suppliers"
     APP_VERSION: str = "1.0.0"
     DEBUG: bool = False
 
@@ -51,7 +51,7 @@ class Settings(BaseSettings):
     SMTP_FROM: str = ""
     FRONTEND_URL: str = "https://hdmc-frontend.vercel.app"
 
-    # HDMC Assistant chatbot. Google Gemini (free tier, aistudio.google.com) is
+    # Jeevay Rana Brothers Assistant chatbot. Google Gemini (free tier, aistudio.google.com) is
     # used when GEMINI_API_KEY is set, otherwise OpenAI. No key = chatbot hidden.
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-3.5-flash"

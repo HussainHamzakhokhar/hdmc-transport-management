@@ -112,7 +112,7 @@ export default function LoadingsPage() {
                   options={[{ value: "tons", label: "Tons" }, { value: "ft", label: "Cubic ft" }, { value: "bricks", label: "Bricks" }, { value: "dumper", label: "Dumper" }]} />
                 <Input label="Material amount (PKR)" type="number" min={0} max={10000000} required hint="Deducted from the dumper's fare" className="w-40" value={form.amount} onChange={(e) => setForm((f) => ({ ...f, amount: e.target.value }))} />
                 <Select label="Paid by" className="w-36" value={form.payer} onChange={(e) => setForm((f) => ({ ...f, payer: e.target.value }))}
-                  options={[{ value: "HDMC", label: "HDMC" }, { value: "CONTRACTOR", label: "Contractor" }]} />
+                  options={[{ value: "HDMC", label: "Jeevay Rana Brothers" }, { value: "CONTRACTOR", label: "Contractor" }]} />
                 <Input label="Receipt #" required maxLength={100} className="w-32" value={form.receipt_number} onChange={(e) => setForm((f) => ({ ...f, receipt_number: e.target.value }))} />
                 <Input label="Date" type="date" className="w-40" value={form.loading_date} onChange={(e) => setForm((f) => ({ ...f, loading_date: e.target.value }))} />
                 <label className="text-sm">

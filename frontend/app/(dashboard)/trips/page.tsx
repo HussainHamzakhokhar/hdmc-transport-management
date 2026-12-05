@@ -36,7 +36,7 @@ export default function TripsPage() {
   const { user } = useAuth();
   const isAdmin = user?.role === "SUPER_ADMIN" || user?.role === "ADDA_MANAGER";
   const isSuper = user?.role === "SUPER_ADMIN";
-  // Transporter money is visible to HDMC and the transporter only.
+  // Transporter money is visible to Jeevay Rana Brothers and the transporter only.
   const seesMoney = isAdmin || user?.role === "DUMPER_OWNER";
   const seesCode = user?.role !== "CONTRACTOR";
   const contractParam = useQueryParam("contract_id");

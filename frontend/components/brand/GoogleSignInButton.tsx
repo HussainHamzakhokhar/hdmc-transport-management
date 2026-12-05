@@ -51,7 +51,7 @@ function GoogleMark() {
 }
 
 /** "Sign in with Google" (Google Identity Services). Google only proves who
- * the person is — the backend decides whether they have an approved HDMC
+ * the person is — the backend decides whether they have an approved Jeevay Rana Brothers
  * account. Renders nothing when Google sign-in isn't configured. */
 export default function GoogleSignInButton({ onCredential }: { onCredential: (credential: string) => void }) {
   const ref = useRef<HTMLDivElement>(null);

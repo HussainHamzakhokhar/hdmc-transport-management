@@ -3,6 +3,7 @@ import { COMPANY_NAME } from "@/components/brand/BrandLogo";
 import { DumperTruck } from "@/components/brand/Illustrations";
 import { LanguageToggle } from "@/contexts/LanguageContext";
 import OwnerFace from "@/components/brand/OwnerFace";
+import SiteFooter from "@/components/layout/SiteFooter";
 
 const FEATURES = [
   "Real-time trip, builty & fleet tracking",
@@ -26,12 +27,12 @@ function SplitLayout({ children }: { children: React.ReactNode }) {
       <div className="hidden lg:flex lg:w-[42%] xl:w-[38%] flex-col justify-between bg-gradient-to-br from-brand-950 via-brand-800 to-brand-600 px-12 py-12 text-white">
         <div className="flex items-center gap-3">
           <div className="bg-[#0B2545] rounded-lg p-1">
-            <img src="/logo.png" alt="HDMC" className="h-11 w-auto object-contain" />
+            <img src="/logo.png" alt="Jeevay Rana Brothers" className="h-11 w-auto object-contain" />
           </div>
           <OwnerFace className="w-10 h-10" />
           <div>
-            <p className="font-bold text-lg tracking-wide leading-none">HDMC</p>
-            <p className="text-brand-200 text-xs mt-1">{COMPANY_NAME}</p>
+            <p className="font-bold text-lg tracking-wide leading-none">Jeevay Rana Brothers</p>
+            <p className="text-brand-200 text-xs mt-1">Stone Suppliers</p>
           </div>
         </div>
 
@@ -63,12 +64,12 @@ function SplitLayout({ children }: { children: React.ReactNode }) {
         <div className="w-full max-w-md">
           <div className="lg:hidden flex items-center gap-3 justify-center mb-8">
             <div className="bg-[#0B2545] rounded-lg p-1">
-              <img src="/logo.png" alt="HDMC" className="h-11 w-auto object-contain" />
+              <img src="/logo.png" alt="Jeevay Rana Brothers" className="h-11 w-auto object-contain" />
             </div>
             <OwnerFace className="w-10 h-10 ring-gray-200" />
             <div>
-              <p className="font-bold text-primary leading-none">HDMC</p>
-              <p className="text-xs text-gray-500 mt-1">{COMPANY_NAME}</p>
+              <p className="font-bold text-primary leading-none">Jeevay Rana Brothers</p>
+              <p className="text-xs text-gray-500 mt-1">Stone Suppliers</p>
             </div>
           </div>
 
@@ -76,6 +77,7 @@ function SplitLayout({ children }: { children: React.ReactNode }) {
             <DumperTruck className="w-24 h-auto mx-auto -mt-2 mb-2" />
             {children}
           </div>
+          <SiteFooter className="mt-6 border-t-0" />
         </div>
       </div>
     </div>
@@ -93,16 +95,16 @@ function PhotoLayout({ children, photo }: { children: React.ReactNode; photo: st
 
       {/* Left — photo panel, desktop only */}
       <div className="hidden lg:flex lg:w-1/2 relative">
-        <img src={photo} alt="HDMC" className="absolute inset-0 w-full h-full object-cover object-[center_30%]" />
+        <img src={photo} alt="Jeevay Rana Brothers" className="absolute inset-0 w-full h-full object-cover object-[center_30%]" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/30" />
         <div className="relative flex flex-col justify-between w-full px-12 py-12 text-white">
           <div className="flex items-center gap-3">
             <div className="bg-[#0B2545] rounded-lg p-1">
-              <img src="/logo.png" alt="HDMC" className="h-11 w-auto object-contain" />
+              <img src="/logo.png" alt="Jeevay Rana Brothers" className="h-11 w-auto object-contain" />
             </div>
             <div>
-              <p className="font-bold text-lg tracking-wide leading-none">HDMC</p>
-              <p className="text-white/80 text-xs mt-1">{COMPANY_NAME}</p>
+              <p className="font-bold text-lg tracking-wide leading-none">Jeevay Rana Brothers</p>
+              <p className="text-white/80 text-xs mt-1">Stone Suppliers</p>
             </div>
           </div>
           <div className="space-y-2">
@@ -116,11 +118,11 @@ function PhotoLayout({ children, photo }: { children: React.ReactNode; photo: st
       <div className="relative flex-1 flex flex-col lg:items-center lg:justify-center px-4 sm:px-6 pt-6 pb-8 lg:py-12">
         <div className="lg:hidden flex items-center gap-3">
           <div className="bg-[#0B2545] rounded-lg p-1">
-            <img src="/logo.png" alt="HDMC" className="h-10 w-auto object-contain" />
+            <img src="/logo.png" alt="Jeevay Rana Brothers" className="h-10 w-auto object-contain" />
           </div>
           <div className="text-white drop-shadow">
-            <p className="font-bold leading-none">HDMC</p>
-            <p className="text-xs text-white/85 mt-1">{COMPANY_NAME}</p>
+            <p className="font-bold leading-none">Jeevay Rana Brothers</p>
+            <p className="text-xs text-white/85 mt-1">Stone Suppliers</p>
           </div>
         </div>
         <div className="flex-1 min-h-[30vh] lg:hidden" />
@@ -128,6 +130,7 @@ function PhotoLayout({ children, photo }: { children: React.ReactNode; photo: st
           <div className="bg-white/95 backdrop-blur rounded-2xl shadow-2xl border border-white/60 px-6 sm:px-8 py-7 sm:py-8">
             {children}
           </div>
+          <SiteFooter dark className="mt-4 border-t-0 drop-shadow" />
         </div>
       </div>
     </div>

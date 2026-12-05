@@ -164,18 +164,18 @@ def transition_trip(
         return trip
 
     if trip.trip_status == TripStatus.CANCELLED and not admin_override:
-        raise api_error(400, "INVALID_TRANSITION", "Only HDMC can re-open a cancelled trip")
+        raise api_error(400, "INVALID_TRANSITION", "Only Jeevay Rana Brothers can re-open a cancelled trip")
 
     current_idx = STATUS_ORDER.index(trip.trip_status)
     new_idx = STATUS_ORDER.index(to_status)
 
-    # HDMC (admin override) may set the timeline to any step, forwards or
+    # Jeevay Rana Brothers (admin override) may set the timeline to any step, forwards or
     # back; everyone else moves forward one step at a time.
     if not admin_override:
         if new_idx <= current_idx:
             raise api_error(400, "INVALID_TRANSITION", f"Cannot move from {_label(trip.trip_status)} back to {_label(to_status)}")
         if new_idx > current_idx + 1:
-            raise api_error(400, "SKIP_NOT_ALLOWED", "Cannot skip more than one step without HDMC override")
+            raise api_error(400, "SKIP_NOT_ALLOWED", "Cannot skip more than one step without Jeevay Rana Brothers override")
 
     # Putting the dumper back on the road needs it to be free.
     if to_status.value in DUMPER_BUSY_STATUSES and trip.trip_status.value not in DUMPER_BUSY_STATUSES:

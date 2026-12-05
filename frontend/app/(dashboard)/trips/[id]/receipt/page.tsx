@@ -12,7 +12,7 @@ import { formatCurrency, formatDate, tripStatusLabel } from "@/lib/utils";
 
 type Line = { label: string; detail?: string; amount: number; minus?: boolean };
 
-/** Dumper settlement receipt: the fare, every deduction HDMC recovers
+/** Dumper settlement receipt: the fare, every deduction Jeevay Rana Brothers recovers
  * (commission, fuel, royalty, material) and the net amount payable to the
  * adda manager / dumper owner. Printable / save as PDF. */
 export default function TripReceiptPage() {
@@ -43,7 +43,7 @@ export default function TripReceiptPage() {
       amount: trip.gross_fare ?? 0,
     },
   ];
-  if ((trip.commission_amount ?? 0) > 0) lines.push({ label: "HDMC commission", amount: trip.commission_amount ?? 0, minus: true });
+  if ((trip.commission_amount ?? 0) > 0) lines.push({ label: "Jeevay Rana Brothers commission", amount: trip.commission_amount ?? 0, minus: true });
   fuel.forEach((f) => lines.push({
     label: "Fuel",
     detail: [f.fuel_liters ? `${f.fuel_liters} L` : null, f.receipt_number ? `receipt ${f.receipt_number}` : null,
@@ -84,7 +84,7 @@ export default function TripReceiptPage() {
             <div className="flex items-center gap-3">
               <BrandLogo size="lg" />
               <div>
-                <p className="text-base font-bold text-brand-950">Hussain Digital Material Carriage Co.</p>
+                <p className="text-base font-bold text-brand-950">Jeevay Rana Brothers Stone Suppliers</p>
                 <p className="text-sm text-gray-500">Dumper Settlement Receipt</p>
               </div>
             </div>
@@ -150,7 +150,7 @@ export default function TripReceiptPage() {
           )}
 
           <div className="grid grid-cols-2 gap-8 mt-12 text-xs text-gray-500">
-            <div className="border-t border-gray-300 pt-1">For HDMC (signature)</div>
+            <div className="border-t border-gray-300 pt-1">For Jeevay Rana Brothers (signature)</div>
             <div className="border-t border-gray-300 pt-1">Received by {payee} (signature)</div>
           </div>
         </div>

@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const urdu = Noto_Nastaliq_Urdu({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-urdu", preload: false });
 
 export const metadata: Metadata = {
-  title: "HDMC — Hussain Digital Material Carriage Company",
+  title: "Jeevay Rana Brothers Stone Suppliers",
   description: "Digital transportation management system for construction material carriage",
   icons: {
     icon: [{ url: "/logo.png", type: "image/png" }],
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   themeColor: "#0B2545",
   openGraph: {
-    title: "HDMC — Hussain Digital Material Carriage Company",
+    title: "Jeevay Rana Brothers Stone Suppliers",
     description: "Digital transportation management system for construction material carriage",
     images: ["/logo.png"],
   },

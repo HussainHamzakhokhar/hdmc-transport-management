@@ -117,11 +117,11 @@ def _set_refresh_cookie(response: Response, refresh_id: str) -> None:
 
 def _ensure_can_sign_in(user: User) -> None:
     if user.approval_status == ApprovalStatus.PENDING:
-        raise HTTPException(status_code=403, detail="Your access request is waiting for HDMC administrator approval.")
+        raise HTTPException(status_code=403, detail="Your access request is waiting for Jeevay Rana Brothers administrator approval.")
     if user.approval_status == ApprovalStatus.REJECTED:
-        raise HTTPException(status_code=403, detail="Your access request was not approved. Contact HDMC.")
+        raise HTTPException(status_code=403, detail="Your access request was not approved. Contact Jeevay Rana Brothers.")
     if not user.is_active:
-        raise HTTPException(status_code=403, detail="Your account has been deactivated. Contact HDMC.")
+        raise HTTPException(status_code=403, detail="Your account has been deactivated. Contact Jeevay Rana Brothers.")
 
 
 @router.get("/config")
@@ -243,13 +243,9 @@ def register_contractor(
         payload.company_name or email, link="/access-requests", category="access",
     )
     db.commit()
-    if not google and email_enabled():
-        send_verification_code(str(user.id), user.email, user.full_name)
-        return RegisterResponse(
-            message="We emailed you a 6-digit code. Enter it to confirm your email.",
-            verification_required=True, email=user.email,
-        )
-    return RegisterResponse(message="Request received. An HDMC administrator will review it and approve your access.")
+    # The 6-digit email code at sign-up was turned off on the owner's request
+    # (2026-12-05): every access request still needs admin approval.
+    return RegisterResponse(message="Request received. An Jeevay Rana Brothers administrator will review it and approve your access.")
 
 
 def _unverified_user(db: Session, email: str) -> Optional[User]:
@@ -268,7 +264,7 @@ def verify_email(request: Request, payload: VerifyEmailRequest, db: Annotated[Se
     if user is None:
         exists = db.query(User.id).filter(User.email_key == email_key(payload.email)).first()
         if exists:
-            return {"message": "Email already verified. HDMC will review your request."}
+            return {"message": "Email already verified. Jeevay Rana Brothers will review your request."}
         raise HTTPException(status_code=400, detail="Wrong or expired code")
     result = check_verification_code(str(user.id), payload.code)
     if result == "expired":
@@ -281,7 +277,7 @@ def verify_email(request: Request, payload: VerifyEmailRequest, db: Annotated[Se
     notify(db, admin_user_ids(db), f"Email verified: {user.full_name}", user.email,
            link="/access-requests", category="access")
     db.commit()
-    return {"message": "Email verified. An HDMC administrator will review and approve your access."}
+    return {"message": "Email verified. An Jeevay Rana Brothers administrator will review and approve your access."}
 
 
 @router.post("/resend-code", status_code=202)

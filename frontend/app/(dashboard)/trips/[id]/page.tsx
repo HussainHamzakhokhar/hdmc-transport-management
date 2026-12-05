@@ -83,7 +83,7 @@ function Card({ title, icon: Icon, children, className }: {
 }
 
 const CHECK_LABELS: Record<TripCheck["key"], { title: string; who: string }> = {
-  contract: { title: "Contract issued", who: "HDMC" },
+  contract: { title: "Contract issued", who: "Jeevay Rana Brothers" },
   fuel: { title: "Fuel as per receipt", who: "Petrol pump" },
   material: { title: "Material loaded as per receipt", who: "Material provider" },
   delivery: { title: "Delivery: material OK & weight complete", who: "Contractor" },
@@ -301,7 +301,7 @@ export default function TripDetailPage() {
         alert("Please write what is wrong (remarks) before sending.");
         return;
       }
-      if (!confirm("You did not tick both checks. HDMC will be told there is a problem. Send?")) return;
+      if (!confirm("You did not tick both checks. Jeevay Rana Brothers will be told there is a problem. Send?")) return;
     } else if (!confirm("Confirm that the material is OK and the weight is complete? This releases the dumper's payment.")) {
       return;
     }
@@ -610,7 +610,7 @@ export default function TripDetailPage() {
       <div className="p-6 print-document space-y-4">
         <div className="print-only hidden mb-4">
           <BrandLogo size="lg" className="print-logo mb-2" />
-          <p className="text-lg font-bold text-brand-950">Hussain Digital Material Carriage Company</p>
+          <p className="text-lg font-bold text-brand-950">Jeevay Rana Brothers Stone Suppliers</p>
           <p className="print-meta">Trip Record — Generated {formatDate(new Date().toISOString())}</p>
         </div>
 
@@ -678,7 +678,7 @@ export default function TripDetailPage() {
                 <InfoRow label="Fare per dumper" value={formatCurrency(contract.fare_per_trip)} />
               )}
               {trip.royalty_amount != null && <InfoRow label="Royalty" value={formatCurrency(trip.royalty_amount)} />}
-              {trip.royalty_paid_by && <InfoRow label="Royalty paid by" value={trip.royalty_paid_by === "HDMC" ? "HDMC" : trip.royalty_paid_by === "CONTRACTOR" ? "Contractor (directly)" : trip.royalty_paid_by.replace("_", " ")} />}
+              {trip.royalty_paid_by && <InfoRow label="Royalty paid by" value={trip.royalty_paid_by === "HDMC" ? "Jeevay Rana Brothers" : trip.royalty_paid_by === "CONTRACTOR" ? "Contractor (directly)" : trip.royalty_paid_by.replace("_", " ")} />}
               {trip.royalty_status && <InfoRow label="Royalty status" value={trip.royalty_status} />}
               <div className="mt-2 flex items-center gap-2">
                 <StatusBadge status={trip.reaching_status} type="reaching" />
@@ -820,7 +820,7 @@ export default function TripDetailPage() {
           {isAdmin && trip.trip_status !== "CANCELLED" && (
             <div className="flex flex-wrap items-end gap-3 pt-3 mt-3 border-t border-gray-100 no-print">
               <Input label="Amount (PKR)" type="number" min={0} className="w-40" value={royaltyForm.amount} onChange={(e) => setRoyaltyForm((p) => ({ ...p, amount: e.target.value }))} hint="Empty = material's rate" />
-              <Select label="Paid By" className="w-44" value={royaltyForm.paid_by} onChange={(e) => setRoyaltyForm((p) => ({ ...p, paid_by: e.target.value }))} placeholder={trip.royalty_paid_by ? `As contract (${trip.royalty_paid_by})` : "Select payer"} options={[{ value: "HDMC", label: "HDMC" }, { value: "CONTRACTOR", label: "Contractor (directly)" }, { value: "ADDA_MANAGER", label: "Adda Manager (legacy)" }]} />
+              <Select label="Paid By" className="w-44" value={royaltyForm.paid_by} onChange={(e) => setRoyaltyForm((p) => ({ ...p, paid_by: e.target.value }))} placeholder={trip.royalty_paid_by ? `As contract (${trip.royalty_paid_by})` : "Select payer"} options={[{ value: "HDMC", label: "Jeevay Rana Brothers" }, { value: "CONTRACTOR", label: "Contractor (directly)" }, { value: "ADDA_MANAGER", label: "Adda Manager (legacy)" }]} />
               <Input label="Receipt #" className="w-32" maxLength={100} value={royaltyForm.receipt_number} onChange={(e) => setRoyaltyForm((p) => ({ ...p, receipt_number: e.target.value }))} />
               {royaltyForm.paid_by !== "CONTRACTOR" && (
                 <label className="flex items-center gap-1.5 text-sm text-gray-600 pb-2">
@@ -877,7 +877,7 @@ export default function TripDetailPage() {
               <Input label="Amount (PKR)" type="number" min={1} className="w-32" value={fuelForm.fuel_amount} onChange={(e) => setFuelForm((p) => ({ ...p, fuel_amount: e.target.value }))} />
               <Input label="Liters" type="number" min={0} className="w-28" value={fuelForm.fuel_liters} onChange={(e) => setFuelForm((p) => ({ ...p, fuel_liters: e.target.value }))} />
               <Select label="Provider" className="w-36" value={fuelForm.fuel_provider} onChange={(e) => setFuelForm((p) => ({ ...p, fuel_provider: e.target.value }))} options={[{ value: "ADDA_MANAGER", label: "Adda Manager" }, { value: "FUEL_STATION", label: "Fuel station" }, { value: "OTHER", label: "Other" }]} />
-              <Select label="Pump paid by" className="w-36" value={fuelForm.payer} onChange={(e) => setFuelForm((p) => ({ ...p, payer: e.target.value }))} options={[{ value: "HDMC", label: "HDMC" }, { value: "DUMPER_OWNER", label: "Dumper owner" }, { value: "ADDA_MANAGER", label: "Adda manager" }]} />
+              <Select label="Pump paid by" className="w-36" value={fuelForm.payer} onChange={(e) => setFuelForm((p) => ({ ...p, payer: e.target.value }))} options={[{ value: "HDMC", label: "Jeevay Rana Brothers" }, { value: "DUMPER_OWNER", label: "Dumper owner" }, { value: "ADDA_MANAGER", label: "Adda manager" }]} />
               <label className="flex items-center gap-1.5 text-sm text-gray-600 pb-2">
                 <input type="checkbox" checked={fuelForm.deduct_from_fare} onChange={(e) => setFuelForm((p) => ({ ...p, deduct_from_fare: e.target.checked }))} />
                 Deduct from fare

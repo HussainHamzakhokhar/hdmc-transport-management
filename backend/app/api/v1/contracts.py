@@ -1,7 +1,7 @@
 """Contract endpoints.
 
 A Contractor submits a transportation requirement; it is visible only to
-that Contractor and the HDMC Administrator (see contract_repo scoping). HDMC
+that Contractor and the Jeevay Rana Brothers Administrator (see contract_repo scoping). Jeevay Rana Brothers
 reviews it (approve / reject / ask for clarification / quote a fare) and then
 publishes TransportOffers from it (see offers.py). Admins can still create
 contracts directly, as before."""
@@ -176,7 +176,7 @@ def _notify_submitted(db: Session, contract: Contract) -> None:
 
 @router.get("/export")
 def export_contracts(current_user: CurrentUser, db: Annotated[Session, Depends(get_db)]):
-    """Excel record of every contractor <-> HDMC deal the user may see: the
+    """Excel record of every contractor <-> Jeevay Rana Brothers deal the user may see: the
     agreement, what is due and received, and both sides' payment ticks."""
     if current_user.role not in {UserRole.SUPER_ADMIN, UserRole.CONTRACTOR}:
         raise HTTPException(status_code=403, detail="Not authorized")
@@ -204,7 +204,7 @@ def confirm_contract_payment(
     contract_id: uuid.UUID, payload: PaymentConfirm, current_user: CurrentUser,
     db: Annotated[Session, Depends(get_db)],
 ):
-    """Two-sided payment tick: the contractor ticks "I have paid", HDMC ticks
+    """Two-sided payment tick: the contractor ticks "I have paid", Jeevay Rana Brothers ticks
     "payment received". Each side can only set its own tick."""
     contract = _get_or_404(db, contract_id, current_user)
     now = datetime.now(timezone.utc)
@@ -247,7 +247,7 @@ def update_contract_endpoint(
     data = payload.model_dump(exclude_unset=True)
     if current_user.role == UserRole.CONTRACTOR:
         if contract.status not in CONTRACTOR_EDITABLE_STATUSES:
-            raise HTTPException(status_code=400, detail="This contract is already under HDMC review and can't be edited")
+            raise HTTPException(status_code=400, detail="This contract is already under Jeevay Rana Brothers review and can't be edited")
         forbidden = set(data) - CONTRACTOR_EDITABLE
         if forbidden:
             raise HTTPException(status_code=403, detail=f"Contractors can't change: {', '.join(sorted(forbidden))}")
@@ -340,7 +340,7 @@ def cancel_contract(contract_id: uuid.UUID, current_user: CurrentUser, db: Annot
     contract = _get_or_404(db, contract_id, current_user)
     if current_user.role == UserRole.CONTRACTOR:
         if contract.status not in CONTRACTOR_EDITABLE_STATUSES | {ContractStatus.UNDER_REVIEW, ContractStatus.APPROVED}:
-            raise HTTPException(status_code=400, detail="Contact HDMC to cancel a contract that is already being dispatched")
+            raise HTTPException(status_code=400, detail="Contact Jeevay Rana Brothers to cancel a contract that is already being dispatched")
     elif current_user.role != UserRole.SUPER_ADMIN:
         raise HTTPException(status_code=403, detail="Not authorized")
     active = db.query(Trip.id).filter(

@@ -78,16 +78,16 @@ export default function Sidebar() {
       <div className={cn("py-4 border-b border-white/10 relative", collapsed ? "px-3" : "px-4")}>
         <div className={cn("flex items-center gap-2.5", collapsed && "justify-center")}>
           <div className={cn("flex flex-col items-center shrink-0 bg-[#0B2545]", collapsed && "p-1")}>
-            <img src="/logo.png" alt="HDMC" className="h-10 w-auto object-contain" />
+            <img src="/logo.png" alt="Jeevay Rana Brothers" className="h-10 w-auto object-contain" />
             {!collapsed && (
-              <p className="text-white font-bold text-xs leading-none mt-1 tracking-wide">HDMC</p>
+              <p className="text-white font-bold text-xs leading-none mt-1 tracking-wide">Jeevay Rana Brothers</p>
             )}
             {collapsed && <OwnerFace className="w-7 h-7 mt-1.5" />}
           </div>
           {!collapsed && <OwnerFace className="w-9 h-9" />}
           {!collapsed && (
             <p className="text-blue-200 text-[11px] leading-snug min-w-0 border-l border-white/10 pl-2.5">
-              Hussain Digital Material Carriage Co.
+              Stone Suppliers
             </p>
           )}
         </div>

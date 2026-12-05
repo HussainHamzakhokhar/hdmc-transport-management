@@ -169,11 +169,11 @@ def delivery_check(
     current_user: CurrentUser,
     db: Annotated[Session, Depends(get_db)],
 ):
-    """Contractor (or HDMC on their behalf) confirms at site that the material
+    """Contractor (or Jeevay Rana Brothers on their behalf) confirms at site that the material
     is satisfactory and the weight complete. Both ticked = delivery verified:
     the trip moves to Payment Pending and the dumper's pay order is ready."""
     if current_user.role not in {UserRole.CONTRACTOR, UserRole.SUPER_ADMIN}:
-        raise HTTPException(status_code=403, detail="Only the contractor (or HDMC) can confirm the delivery")
+        raise HTTPException(status_code=403, detail="Only the contractor (or Jeevay Rana Brothers) can confirm the delivery")
     trip = get_trip_by_id(db, trip_id, requesting_user=current_user)
     if not trip:
         raise HTTPException(status_code=404, detail="Trip not found")
@@ -188,7 +188,7 @@ def delivery_check(
         trip.reachings.append(r)
         _mark_reached(db, trip, current_user.id)
     if r.status == ReachingStatus.VERIFIED and current_user.role != UserRole.SUPER_ADMIN:
-        raise HTTPException(status_code=400, detail="Delivery is already confirmed — contact HDMC to change it")
+        raise HTTPException(status_code=400, detail="Delivery is already confirmed — contact Jeevay Rana Brothers to change it")
 
     r.material_ok, r.weight_ok = payload.material_ok, payload.weight_ok
     r.contractor_remarks = payload.remarks
@@ -206,7 +206,7 @@ def delivery_check(
         notify(db, admin_user_ids(db), f"Delivery confirmed — pay order ready: {trip.trip_number}",
                "Contractor confirmed material and weight.", link="/bills", category="delivery")
         notify(db, adda_user_ids(db, trip.adda_id) + owner_user_ids(db, trip.dumper_owner_id),
-               f"Delivery confirmed: {trip.trip_number}", "Your payment is now due from HDMC.",
+               f"Delivery confirmed: {trip.trip_number}", "Your payment is now due from Jeevay Rana Brothers.",
                link=f"/trips/{trip.id}", category="delivery")
         # Already paid in full? Then the trip completes now.
         from app.services.billing_service import complete_if_settled

@@ -1,7 +1,7 @@
 """Material loadings at the source (crush plant, sand, brick, soil…).
 
 A Material Provider looks up the trip by the dispatch code the driver shows,
-records what was loaded (with receipt) and sees only its own loadings; HDMC
+records what was loaded (with receipt) and sees only its own loadings; Jeevay Rana Brothers
 sees all; Adda Managers / Dumper Owners see loadings on their own trips."""
 from __future__ import annotations
 
@@ -220,10 +220,10 @@ def confirm_loading(loading_id: uuid.UUID, current_user: CurrentUser, db: Annota
 def update_loading(
     loading_id: uuid.UUID, payload: LoadingUpdate, current_user: CurrentUser, db: Annotated[Session, Depends(get_db)],
 ):
-    """Correct a loading. The source can fix its own until confirmed; HDMC always."""
+    """Correct a loading. The source can fix its own until confirmed; Jeevay Rana Brothers always."""
     m = _editable(db, current_user, loading_id)
     if current_user.role == UserRole.MATERIAL_PROVIDER and m.payment_status != PaymentStatus.PENDING:
-        raise HTTPException(status_code=400, detail="This loading is already (partly) paid — ask HDMC to correct it")
+        raise HTTPException(status_code=400, detail="This loading is already (partly) paid — ask Jeevay Rana Brothers to correct it")
     data = payload.model_dump(exclude_unset=True)
     if current_user.role != UserRole.SUPER_ADMIN:
         data.pop("deduct_from_fare", None)

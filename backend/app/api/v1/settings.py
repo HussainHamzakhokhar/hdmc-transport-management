@@ -24,7 +24,7 @@ SETTINGS_DEFAULTS_KEY = "settings:defaults"
 
 
 class BrandingSettings(BaseModel):
-    company_name: str = "HDMC - Hussain Digital Material Carriage Company"
+    company_name: str = "Jeevay Rana Brothers Stone Suppliers"
     logo_url: str | None = None
 
 

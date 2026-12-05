@@ -42,7 +42,7 @@ export default function LoginPage() {
     try {
       const res = await authApi.google(credential);
       if (res.status === "registration_required") {
-        // Verified Google identity, but no HDMC account yet → access request form.
+        // Verified Google identity, but no Jeevay Rana Brothers account yet → access request form.
         sessionStorage.setItem(
           "hdmc_google_signup",
           JSON.stringify({ token: res.signup_token, email: res.email, full_name: res.full_name })
@@ -123,7 +123,7 @@ export default function LoginPage() {
         <GoogleSignInButton onCredential={handleGoogle} />
 
         <p className="text-center text-sm text-gray-500">
-          New to HDMC (contractor, adda, dumper owner, driver, pump or material source)?{" "}
+          New to Jeevay Rana Brothers (contractor, adda, dumper owner, driver, pump or material source)?{" "}
           <Link href="/register" className="font-medium text-brand-700 hover:underline">
             Request access
           </Link>

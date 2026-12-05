@@ -7,19 +7,19 @@ import { assistantApi, type ChatMsg } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import type { UserRole } from "@/types";
 
-/** HDMC Assistant — floating chat button (bottom-right) on every signed-in
+/** Jeevay Rana Brothers Assistant — floating chat button (bottom-right) on every signed-in
  * page. Shown only when the server has an OpenAI key. The conversation lives
  * in this browser tab only (sessionStorage) and is cleared on sign-out. */
 
 const SUGGESTIONS: Partial<Record<UserRole, string[]>> & { default: string[] } = {
   SUPER_ADMIN: ["What needs my attention today?", "Which pay orders are unpaid?", "How many trips are on the road?"],
-  CONTRACTOR: ["Where are my trips right now?", "How do I submit a new contract?", "How much do I owe HDMC?"],
+  CONTRACTOR: ["Where are my trips right now?", "How do I submit a new contract?", "How much do I owe Jeevay Rana Brothers?"],
   ADDA_MANAGER: ["Do I have any new offers?", "Which of my trips are waiting for payment?", "How do I assign dumpers?"],
   DUMPER_OWNER: ["Which of my pay orders are ready?", "Show my trips this week", "How is my payment calculated?"],
   DRIVER: ["Which trip am I on?", "How do I mark 'Reached site'?"],
   FUEL_PROVIDER: ["How do I enter fuel with a dispatch code?", "Which fuel bills are unpaid?"],
   MATERIAL_PROVIDER: ["How do I record a loading?", "Which material bills are unpaid?"],
-  default: ["How does HDMC work?", "How do I change my password?"],
+  default: ["How does Jeevay Rana Brothers work?", "How do I change my password?"],
 };
 
 /** Tiny, safe formatter: **bold**, "- " bullets, and [text](/internal-link) only. */
@@ -110,10 +110,10 @@ export default function AssistantChat() {
           type="button"
           onClick={() => setOpen(true)}
           className="fixed bottom-4 right-4 z-40 h-14 pl-4 pr-5 rounded-full bg-brand-700 text-white shadow-xl flex items-center gap-2 hover:bg-brand-800 transition"
-          aria-label="Open HDMC Assistant"
+          aria-label="Open Jeevay Rana Brothers Assistant"
         >
           <Bot className="w-6 h-6" />
-          <span className="text-sm font-semibold hidden sm:inline">Ask HDMC</span>
+          <span className="text-sm font-semibold hidden sm:inline">Ask Jeevay Rana Brothers</span>
         </button>
       )}
 
@@ -122,8 +122,8 @@ export default function AssistantChat() {
           <div className="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-brand-950 to-brand-700 text-white">
             <div className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center"><Bot className="w-5 h-5" /></div>
             <div className="flex-1 min-w-0">
-              <p className="font-semibold leading-tight">HDMC Assistant</p>
-              <p className="text-[11px] text-white/75">Answers from your own HDMC data</p>
+              <p className="font-semibold leading-tight">Jeevay Rana Brothers Assistant</p>
+              <p className="text-[11px] text-white/75">Answers from your own Jeevay Rana Brothers data</p>
             </div>
             {msgs.length > 0 && (
               <button type="button" onClick={() => { setMsgs([]); setError(null); }} className="p-1.5 rounded-lg hover:bg-white/15" title="Clear chat" aria-label="Clear chat">
@@ -140,7 +140,7 @@ export default function AssistantChat() {
               <div className="text-center px-2 pt-4">
                 <Sparkles className="w-8 h-8 text-accent mx-auto" />
                 <p className="mt-2 font-semibold text-gray-800">Assalam o Alaikum{first ? `, ${first}` : ""}!</p>
-                <p className="text-sm text-gray-500 mt-1">Ask me about your trips, bills and offers, or how anything in HDMC works. English or اردو.</p>
+                <p className="text-sm text-gray-500 mt-1">Ask me about your trips, bills and offers, or how anything in Jeevay Rana Brothers works. English or اردو.</p>
                 <div className="mt-4 flex flex-col gap-2">
                   {suggestions.map((s) => (
                     <button key={s} type="button" onClick={() => send(s)} className="text-sm text-left px-3 py-2 rounded-xl border border-gray-200 bg-white hover:border-brand-400 hover:bg-brand-50">

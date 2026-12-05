@@ -2,7 +2,7 @@
 Excel report generation using openpyxl.
 
 Produces professionally formatted .xlsx files with:
-- Company header (HDMC)
+- Company header (Jeevay Rana Brothers)
 - Column headers (frozen row)
 - Auto-fit column widths
 - Currency and number formatting
@@ -39,7 +39,7 @@ THIN_BORDER = Border(left=thin, right=thin, top=thin, bottom=thin)
 
 def _apply_header(ws, text: str, num_cols: int) -> None:
     ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=num_cols)
-    cell = ws.cell(row=1, column=1, value="HUSSAIN DIGITAL MATERIAL CARRIAGE COMPANY (HDMC)")
+    cell = ws.cell(row=1, column=1, value="JEEVAY RANA BROTHERS STONE SUPPLIERS")
     cell.font = Font(bold=True, size=14, color="003366")
     cell.alignment = Alignment(horizontal="center", vertical="center")
     ws.row_dimensions[1].height = 28
@@ -87,7 +87,7 @@ def generate_trip_report_excel(
         q = q.filter(Trip.payment_status != PaymentStatus.PAID)
 
     trips = q.order_by(Trip.trip_date.desc()).all()
-    # Contractor identity is private to HDMC (and the contractor).
+    # Contractor identity is private to Jeevay Rana Brothers (and the contractor).
     show_contractor = requesting_user is None or requesting_user.role.value == "SUPER_ADMIN"
 
     title_map = {

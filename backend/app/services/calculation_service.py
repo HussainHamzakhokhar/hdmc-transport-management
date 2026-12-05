@@ -28,7 +28,7 @@ def net_dumper_payment(
     royalty: Decimal = Decimal("0"), material: Decimal = Decimal("0"),
 ) -> Decimal:
     """What the adda / dumper owner is paid: the fare minus HDMC's commission
-    and everything HDMC paid on the dumper's behalf (fuel, royalty, material)."""
+    and everything Jeevay Rana Brothers paid on the dumper's behalf (fuel, royalty, material)."""
     return gross_fare - commission - fuel - royalty - material
 
 

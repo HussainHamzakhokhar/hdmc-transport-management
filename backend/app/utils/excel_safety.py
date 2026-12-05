@@ -2,7 +2,7 @@
 
 openpyxl stores any text starting with "=" as a live formula. A name, note or
 address typed into a form as e.g. =HYPERLINK("http://evil","Click") would then
-run when HDMC opens the export. HDMC exports never contain real formulas, so
+run when Jeevay Rana Brothers opens the export. Jeevay Rana Brothers exports never contain real formulas, so
 every formula cell is turned back into plain text just before saving."""
 from __future__ import annotations
 

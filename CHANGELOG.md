@@ -2,6 +2,16 @@
 
 All notable changes to HDMC follow the remediation build phases.
 
+## 2026-12-05 — Jeevay Rana Brothers Stone Suppliers
+
+- Rebranded everywhere people see it (website, Urdu text, notifications, emails, Excel, chatbot) from
+  HDMC / Hussain Digital Material Carriage to **Jeevay Rana Brothers Stone Suppliers**. Internal codes
+  (`HDMC` payer values, `HDMC-…` numbers, URLs) are unchanged.
+- New logo text and new owner photo (`frontend/public/logo.png`, `owner-face.jpg`, `login-bg.jpg`).
+- 6-digit email code at sign-up removed; admin approval still required.
+- Footer on every page (`components/layout/SiteFooter.tsx`): Contact Us — CEO Rana Faisal Abbas, 0300 0071520 —
+  and "Hussain Developers Company".
+
 ## Phase 0 — Architecture Foundation
 
 - PostgreSQL-only schema management (Alembic; removed SQLite `create_all` startup)

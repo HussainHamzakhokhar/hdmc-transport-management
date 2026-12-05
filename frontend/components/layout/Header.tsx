@@ -55,7 +55,7 @@ export default function Header({
     <header className="no-print bg-white border-b border-gray-200 pl-14 pr-3 sm:pr-6 py-4 md:px-6 flex items-center gap-2 sm:gap-4 sticky top-0 z-20">
       <div className="flex items-center gap-1.5 md:hidden shrink-0">
         <div className="bg-[#0B2545] rounded-lg p-0.5">
-          <img src="/logo.png" alt="HDMC" className="h-9 w-auto object-contain" />
+          <img src="/logo.png" alt="Jeevay Rana Brothers" className="h-9 w-auto object-contain" />
         </div>
         <OwnerFace className="w-7 h-7 ring-gray-200" />
       </div>

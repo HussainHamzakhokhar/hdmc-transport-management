@@ -116,7 +116,7 @@ def _sheet(wb: Workbook, title: str, heading: str, headers: list[str], rows: Ite
     ws = wb.create_sheet(title)
     width = max(len(headers), 2)
     ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=width)
-    ws.cell(row=1, column=1, value="HUSSAIN DIGITAL MATERIAL CARRIAGE COMPANY (HDMC)").font = Font(bold=True, size=13, color="003366")
+    ws.cell(row=1, column=1, value="JEEVAY RANA BROTHERS STONE SUPPLIERS").font = Font(bold=True, size=13, color="003366")
     ws.merge_cells(start_row=2, start_column=1, end_row=2, end_column=width)
     ws.cell(row=2, column=1, value=heading).font = Font(bold=True, size=11)
     for i, h in enumerate(headers, start=1):

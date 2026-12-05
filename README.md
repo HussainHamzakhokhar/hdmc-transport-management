@@ -1,4 +1,6 @@
-# HDMC — Hussain Digital Material Carriage
+# Jeevay Rana Brothers Stone Suppliers (HDMC platform)
+
+Contact: CEO Rana Faisal Abbas — 0300 0071520 · Built by Hussain Developers Company.
 
 Transport management platform for a construction-material carriage business (boulder, sand, crush, soil). It connects
 everyone involved in moving material from a source to a construction site — the HDMC office, contractors, transport
@@ -44,8 +46,8 @@ DRAFT → ASSIGNED → BUILTY_ISSUED → LOADING → LOADED → ON_ROUTE → REA
   partial payments with idempotency keys, bills and pay orders with audited paid / not-paid ticks, contractor ↔ HDMC
   payment confirmations.
 - **Reports:** 14 report types with Excel export, global search, audit log, in-app notifications.
-- **Accounts:** one account per email (Gmail dot / +tag variants count as the same), password rules, 6-digit email
-  verification and password-reset emails (when SMTP is configured), optional Google sign-in.
+- **Accounts:** one account per email (Gmail dot / +tag variants count as the same), password rules, password-reset
+  emails (when SMTP is configured), optional Google sign-in.
 - **Forms:** Pakistani phone, CNIC, vehicle-number and name rules on the server (`app/utils/validation.py`) with
   matching hints in the browser (`frontend/lib/validation.ts`).
 - **Urdu:** EN | اردو switch on every page (`frontend/contexts/LanguageContext.tsx`, dictionary `frontend/lib/i18n/ur.ts`).

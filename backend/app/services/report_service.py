@@ -239,7 +239,7 @@ def run_report(
     trips = _filter_trips(q.limit(500).all(), report_type)
     rows = _build_rows(report_type, trips)
     if requesting_user.role.value != "SUPER_ADMIN":
-        # Contractor identity is private to HDMC (and the contractor).
+        # Contractor identity is private to Jeevay Rana Brothers (and the contractor).
         for r in rows:
             if "contractor" in r:
                 r["contractor"] = "—"
